@@ -1,6 +1,9 @@
 // Ruang Kelas Digital — Portal Pembelajaran & Upload Tugas Siswa
 (function () {
   const WA_NUMBER = "6282210497542";
+  // Tempel URL Web App Google Apps Script (.../exec) di bawah ini agar upload tugas tersimpan ke Google Drive & Google Sheets
+  const GOOGLE_SCRIPT_URL = "";
+  const MAX_GDRIVE_BYTES = 10 * 1024 * 1024; // 10 MB
 
   const MATERI_BY_GRADE = {
     "Kelas XI": [
@@ -239,8 +242,32 @@ for i, n in enumerate(daftar_nilai, start=1):
 
   const LOCAL_STORAGE_KEY = "rkd_static_submissions_v1";
 
+  function hasGoogleBackend() {
+    return Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://"));
+  }
+
   function isStaticHosting() {
-    return location.hostname.endsWith("github.io") || location.protocol === "file:";
+    return (
+      location.hostname.endsWith("github.io") ||
+      location.hostname === "tiknururrahman.my.id" ||
+      location.hostname === "www.tiknururrahman.my.id" ||
+      location.protocol === "file:"
+    );
+  }
+
+  function fileToBase64(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const result = typeof reader.result === "string" ? reader.result : "";
+        const commaIdx = result.indexOf(",");
+        resolve(commaIdx !== -1 ? result.slice(commaIdx + 1) : result);
+      };
+      reader.onerror = function () {
+        reject(new Error("Gagal membaca file dari perangkat Anda."));
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function readLocalSubmissions() {
@@ -437,8 +464,23 @@ ${item.kontenHtml}
       if (!submissionTableBody) return;
       let rows = [];
       let usedStatic = false;
+      const usingGoogle = hasGoogleBackend();
 
-      if (!isStaticHosting()) {
+      if (usingGoogle) {
+        try {
+          const res = await fetch(GOOGLE_SCRIPT_URL.trim() + "?kelas=" + encodeURIComponent(activeClass));
+          const data = await res.json();
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.message || "Gagal memuat data Google Sheets.");
+          }
+          rows = Array.isArray(data.submissions) ? data.submissions : [];
+        } catch (err) {
+          submissionTableBody.innerHTML =
+            '<tr><td colspan="5" style="text-align:center;padding:2rem;color:#991b1b;">Gagal memuat daftar tugas dari Google Sheets: ' +
+            escapeHtml(err.message) + "</td></tr>";
+          return;
+        }
+      } else if (!isStaticHosting()) {
         try {
           const res = await fetch("api/submissions.php?kelas=" + encodeURIComponent(activeClass));
           const ctype = res.headers.get("content-type") || "";
@@ -471,7 +513,9 @@ ${item.kontenHtml}
       }
 
       submissionTableBody.innerHTML = rows.map(function (row) {
-        const dlAction = row.local_data_url
+        const dlAction = row.drive_url
+          ? '<span class="card-badge" style="margin:0;">Tersimpan di Drive ✓</span>'
+          : row.local_data_url
           ? '<a class="btn btn-outline btn-sm" href="' + row.local_data_url + '" download="' + escapeHtml(row.original_filename) + '">Unduh</a>'
           : row.id && !usedStatic
           ? '<a class="btn btn-outline btn-sm" href="api/download.php?id=' + encodeURIComponent(row.id) + '">Unduh</a>'
@@ -618,9 +662,37 @@ ${item.kontenHtml}
 
         try {
           let savedSubmission = null;
-          let staticMode = isStaticHosting();
+          const usingGoogle = hasGoogleBackend();
+          let staticMode = !usingGoogle && isStaticHosting();
 
-          if (!staticMode) {
+          if (usingGoogle) {
+            const pickedFile = fileInput.files[0];
+            if (pickedFile.size > MAX_GDRIVE_BYTES) {
+              throw new Error("Ukuran file maksimal 10 MB untuk upload ke Google Drive.");
+            }
+            const base64Data = await fileToBase64(pickedFile);
+            const payload = {
+              nama_siswa: String(fd.get("nama_siswa") || ""),
+              nis: String(fd.get("nis") || ""),
+              jenjang: String(fd.get("jenjang") || "Kelas XI"),
+              kelas: String(fd.get("kelas") || activeClass),
+              judul_tugas: String(fd.get("judul_tugas") || ""),
+              catatan: String(fd.get("catatan") || ""),
+              file_name: pickedFile.name,
+              mime_type: pickedFile.type || "application/octet-stream",
+              file_base64: base64Data
+            };
+            const res = await fetch(GOOGLE_SCRIPT_URL.trim(), {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              throw new Error(data.message || "Gagal mengunggah tugas ke Google Drive.");
+            }
+            savedSubmission = data.submission;
+          } else if (!staticMode) {
             const res = await fetch("api/upload.php", { method: "POST", body: fd });
             const ctype = res.headers.get("content-type") || "";
             if (ctype.includes("application/json")) {
@@ -665,7 +737,16 @@ ${item.kontenHtml}
 
           if (uploadStatus) {
             uploadStatus.className = "upload-status success";
-            if (staticMode) {
+            if (usingGoogle) {
+              uploadStatus.innerHTML =
+                "<strong>Berhasil terkumpul!</strong> File <strong>" +
+                escapeHtml(savedSubmission.original_filename) +
+                "</strong> untuk kelas <strong>" +
+                escapeHtml(savedSubmission.kelas) +
+                "</strong> sudah tersimpan di Google Drive &amp; tercatat di Google Sheets pada " +
+                escapeHtml(savedSubmission.uploaded_at) +
+                ".";
+            } else if (staticMode) {
               const waMsg = [
                 "Halo Guru Ruang Kelas Digital,",
                 "Saya telah mengumpulkan tugas:",
@@ -677,7 +758,7 @@ ${item.kontenHtml}
               ].join("\n");
               const waLink = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
               uploadStatus.innerHTML =
-                "<strong>Tersimpan di browser!</strong> Karena situs berjalan di hosting statis (GitHub Pages), klik tombol di bawah untuk mengirim file tugas langsung ke WhatsApp Guru:<br>" +
+                "<strong>Tersimpan di browser!</strong> Karena backend Google Drive/Sheets belum dihubungkan, klik tombol di bawah untuk mengirim file tugas langsung ke WhatsApp Guru:<br>" +
                 "<a class='btn btn-wa btn-sm' style='margin-top:0.65rem;' href='" + waLink + "' target='_blank' rel='noopener noreferrer'>Kirim File Tugas ke WhatsApp Guru</a>";
             } else {
               uploadStatus.innerHTML =
@@ -725,9 +806,28 @@ ${item.kontenHtml}
       const kelas = classFilter ? classFilter.value : "all";
       const q = searchBox ? searchBox.value.trim().toLowerCase() : "";
       let rows = [];
-      let usedStatic = isStaticHosting();
+      const usingGoogle = hasGoogleBackend();
+      let usedStatic = !usingGoogle && isStaticHosting();
 
-      if (!usedStatic) {
+      if (usingGoogle) {
+        try {
+          const res = await fetch(
+            GOOGLE_SCRIPT_URL.trim() +
+              "?kelas=" + encodeURIComponent(kelas) +
+              "&q=" + encodeURIComponent(q)
+          );
+          const data = await res.json();
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.message || "Gagal memuat data dari Google Sheets.");
+          }
+          rows = Array.isArray(data.submissions) ? data.submissions : [];
+        } catch (err) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" style="text-align:center;padding:2rem;color:#991b1b;">Gagal memuat data dari Google Sheets: ' +
+            escapeHtml(err.message) + "</td></tr>";
+          return;
+        }
+      } else if (!usedStatic) {
         try {
           const res = await fetch("api/submissions.php?kelas=" + encodeURIComponent(kelas) + "&q=" + encodeURIComponent(q));
           const ctype = res.headers.get("content-type") || "";
@@ -758,7 +858,9 @@ ${item.kontenHtml}
       }
 
       tbody.innerHTML = rows.map(function (r) {
-        const dlBtn = r.local_data_url
+        const dlBtn = r.drive_url
+          ? "<a class='btn btn-navy btn-sm' href='" + escapeHtml(r.drive_url) + "' target='_blank' rel='noopener noreferrer'>Buka di Drive</a>"
+          : r.local_data_url
           ? "<a class='btn btn-navy btn-sm' href='" + r.local_data_url + "' download='" + escapeHtml(r.original_filename) + "'>Unduh File</a>"
           : r.id && !usedStatic
           ? "<a class='btn btn-navy btn-sm' href='api/download.php?id=" + encodeURIComponent(r.id) + "'>Unduh File</a>"
