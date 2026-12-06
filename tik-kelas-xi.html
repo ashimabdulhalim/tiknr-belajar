@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIK Kelas XI — Ruang Kelas Digital</title>
+  <meta name="description" content="Portal pembelajaran TIK Ruang Kelas Digital untuk mengakses materi pembelajaran dan mengunggah file tugas siswa secara online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-portal-root>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11v16H6.5A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="#EBB048" stroke-width="1.8"/>
+            <path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H13v16h4.5a2.5 2.5 0 0 0 2.5-2.5v-11Z" stroke="#38BDF8" stroke-width="1.8"/>
+            <circle cx="17" cy="9" r="1.4" fill="#EBB048"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Ruang Kelas Digital</span>
+          <span class="brand-sub">Portal Pembelajaran TIK</span>
+        </span>
+      </a>
+
+      <nav aria-label="Menu Utama">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tik-kelas-xi.html?kelas=XI+IPS+2" class="active">Portal &amp; Tugas</a></li>
+          <li><a href="kelas-tik.html">Kelas TIK</a></li>
+          <li><a href="materi-tik.html">Materi TIK</a></li>
+          <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          <li><a href="cara-pesan.html">Panduan &amp; FAQ</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-wa btn-sm btn-wa-header" href="https://wa.me/6282210497542?text=Halo%20Guru%20Ruang%20Kelas%20Digital,%20saya%20ingin%20bertanya%20tentang%20materi%20atau%20tugas%20TIK." target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" data-nav-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portal Banner dengan Pemilih Kelas -->
+    <section class="portal-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a> / <span data-active-grade>Kelas XI</span> / <strong style="color:#EBB048;" data-active-class>XI IPS 2</strong>
+        </div>
+        <span class="eyebrow mono">// RUANG BELAJAR &amp; PENGUMPULAN TUGAS</span>
+        <h1>TIK <span data-active-grade>Kelas XI</span> — <span data-active-class style="color:var(--gold-400);">XI IPS 2</span></h1>
+        <p class="lead">Akses seluruh modul materi pembelajaran TIK, unduh ringkasan belajar, dan unggah file tugas Anda secara langsung sesuai kelas masing-masing.</p>
+
+        <div class="class-selector-wrap">
+          <label for="gradeSelect" style="font-size:0.86rem;font-weight:700;color:#cbd5eb;">Jenjang:</label>
+          <select id="gradeSelect" data-grade-select style="padding:0.45rem 0.9rem;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(8,15,36,0.75);color:#fff;font-weight:700;font-family:inherit;">
+            <option value="Kelas X">Kelas X</option>
+            <option value="Kelas XI" selected>Kelas XI</option>
+            <option value="Kelas XII">Kelas XII</option>
+          </select>
+
+          <div class="class-pill-group" data-class-pills aria-label="Pilih kelas"></div>
+
+          <a class="btn btn-outline-light btn-sm" href="rekap-tugas.html" style="margin-left:auto;">Rekap Tugas (Guru) →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Cepat -->
+    <div class="container stats-bar">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">📚</div>
+          <div>
+            <div class="stat-value" data-materi-count>6 Modul</div>
+            <div class="stat-label">Materi siap dipelajari</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🏫</div>
+          <div>
+            <div class="stat-value" data-active-class>XI IPS 2</div>
+            <div class="stat-label">Kelas aktif saat ini</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">📤</div>
+          <div>
+            <div class="stat-value" data-submission-count>0 File</div>
+            <div class="stat-label">Tugas terkumpul di kelas ini</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">💬</div>
+          <div>
+            <div class="stat-value">0822-1049-7542</div>
+            <div class="stat-label">Tanya guru via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Konten Portal dengan Tab Interaktif -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
+          <div class="portal-tabs" style="margin-bottom:0;" role="tablist">
+            <button type="button" class="portal-tab-btn active" data-portal-tab="materi">1. Materi Pembelajaran</button>
+            <button type="button" class="portal-tab-btn" data-portal-tab="upload">2. Upload File Tugas</button>
+            <button type="button" class="portal-tab-btn" data-portal-tab="daftar">3. Daftar Tugas Terkumpul</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-jump-tab="upload">+ Upload Tugas Baru</button>
+        </div>
+
+        <!-- Tab 1: Materi Pembelajaran -->
+        <div class="portal-panel active" data-portal-panel="materi">
+          <div class="section-header" style="margin-bottom:1.75rem;">
+            <h2>Materi Pembelajaran <span data-active-grade>Kelas XI</span> (<span data-active-class>XI IPS 2</span>)</h2>
+            <p class="lead">Klik <strong>Baca Materi</strong> untuk mempelajari isi bab lengkap langsung di layar, atau klik <strong>Unduh Modul</strong> untuk menyimpannya agar bisa dibaca offline.</p>
+          </div>
+          <div class="grid-3" data-portal-materi-grid></div>
+        </div>
+
+        <!-- Tab 2: Upload File Tugas -->
+        <div class="portal-panel" data-portal-panel="upload" id="upload-tugas">
+          <div class="split-grid" style="align-items:start;">
+            <div class="form-card">
+              <span class="eyebrow">Pengumpulan Tugas Online</span>
+              <h2>Upload File Tugas Siswa</h2>
+              <p>Pastikan nama lengkap dan kelas sudah benar sebelum mengunggah berkas tugas Anda.</p>
+
+              <form class="form-grid" data-upload-form enctype="multipart/form-data">
+                <input type="hidden" name="jenjang" value="Kelas XI" data-form-jenjang>
+
+                <div class="grid-2" style="gap:1rem;">
+                  <div class="form-group">
+                    <label for="namaSiswa">Nama Lengkap Siswa *</label>
+                    <input id="namaSiswa" name="nama_siswa" type="text" placeholder="Contoh: Raka Pratama" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="nisSiswa">NIS / Absen (Opsional)</label>
+                    <input id="nisSiswa" name="nis" type="text" placeholder="Contoh: 20261108 / No. 14">
+                  </div>
+                </div>
+
+                <div class="grid-2" style="gap:1rem;">
+                  <div class="form-group">
+                    <label for="kelasSelect">Kelas *</label>
+                    <select id="kelasSelect" name="kelas" data-form-kelas required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="judulTugas">Pilih Tugas *</label>
+                    <select id="judulTugas" name="judul_tugas" required>
+                      <option value="">-- Pilih Judul Tugas --</option>
+                      <option value="Tugas 1: Flowchart &amp; Algoritma">Tugas 1: Flowchart &amp; Algoritma</option>
+                      <option value="Tugas 2: Program Python Percabangan">Tugas 2: Program Python Percabangan</option>
+                      <option value="Tugas 3: Pengolahan Data Spreadsheet">Tugas 3: Pengolahan Data Spreadsheet</option>
+                      <option value="Tugas 4: Halaman Web HTML &amp; CSS">Tugas 4: Halaman Web HTML &amp; CSS</option>
+                      <option value="Tugas 5: Jaringan &amp; Keamanan Siber">Tugas 5: Jaringan &amp; Keamanan Siber</option>
+                      <option value="Tugas Lainnya / Remedial">Tugas Lainnya / Remedial</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>File Tugas * <small style="font-weight:500;color:var(--text-muted);">(PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, JPG/PNG — Maks. 15 MB)</small></label>
+                  <div class="dropzone" data-dropzone>
+                    <div class="dropzone-icon">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <strong>Klik untuk memilih file atau seret file ke sini</strong>
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.25rem;">Mendukung dokumen, kode program, arsip ZIP, dan foto hasil kerja</div>
+                    <input type="file" name="file_tugas" data-file-input accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.py,.html,.css,.js,.jpg,.jpeg,.png" style="display:none;">
+                    <div class="file-chip" data-file-chip style="display:none;"></div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="catatanSiswa">Catatan untuk Guru (Opsional)</label>
+                  <textarea id="catatanSiswa" name="catatan" rows="2" placeholder="Misal: Saya menggunakan Python 3 dan sudah diuji di laptop."></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-block" type="submit" data-upload-submit>Kirim &amp; Upload Tugas Sekarang</button>
+                <div class="upload-status" data-upload-status role="status"></div>
+              </form>
+            </div>
+
+            <div>
+              <article class="card" style="margin-bottom:1.25rem;">
+                <span class="card-badge gold">Panduan Upload Tugas</span>
+                <h3>Tips Agar Tugas Cepat Dinilai</h3>
+                <ul class="check-list">
+                  <li>Pastikan kelas yang dipilih sesuai (misalnya <strong><span data-active-class>XI IPS 2</span></strong>).</li>
+                  <li>Beri nama file yang jelas sebelum diunggah, misal <code>Tugas2_Nama_XIIPS2.pdf</code>.</li>
+                  <li>Setelah klik kirim, tunggu hingga muncul kotak konfirmasi hijau.</li>
+                  <li>Cek tab <strong>Daftar Tugas Terkumpul</strong> untuk memastikan file Anda sudah masuk.</li>
+                </ul>
+                <a class="btn btn-wa btn-block" href="https://wa.me/6282210497542?text=Halo%20Guru%20Ruang%20Kelas%20Digital,%20saya%20mengalami%20kendala%20saat%20mengunggah%20file%20tugas%20TIK." target="_blank" rel="noopener noreferrer">
+                  Ada Kendala Upload? Chat WhatsApp
+                </a>
+              </article>
+
+              <article class="card">
+                <h3>Lihat Semua Kelas (Halaman Guru)</h3>
+                <p>Guru pengampu dapat memantau dan mengunduh seluruh berkas tugas siswa dari semua kelas pada halaman Rekap Tugas.</p>
+                <a class="btn btn-navy btn-block" href="rekap-tugas.html">Buka Rekap Tugas Siswa</a>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Daftar Tugas Terkumpul -->
+        <div class="portal-panel" data-portal-panel="daftar" id="daftar-tugas">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;">
+            <div>
+              <h2 style="margin-bottom:0.25rem;">Daftar Tugas Terkumpul — <span data-active-class>XI IPS 2</span></h2>
+              <p style="margin:0;">Menampilkan berkas tugas yang sudah berhasil diunggah siswa di kelas ini.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-jump-tab="upload">+ Upload Tugas</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Nama Siswa</th>
+                  <th>Judul Tugas</th>
+                  <th>Berkas</th>
+                  <th>Waktu Unggah</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody data-submissions-body>
+                <tr>
+                  <td colspan="5" style="text-align:center;padding:2rem;">Memuat data tugas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Reader Materi -->
+  <div class="modal-backdrop" data-reader-modal role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-box modal-wide">
+      <button class="modal-close" type="button" data-reader-close aria-label="Tutup materi">×</button>
+      <span class="eyebrow mono" data-reader-kode>BAB TIK</span>
+      <h2 id="readerTitle" data-reader-title>Judul Materi</h2>
+      <div data-reader-body></div>
+      <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <button type="button" class="btn btn-navy" data-reader-download>Unduh Ringkasan (.html)</button>
+        <a class="btn btn-wa" data-reader-wa href="https://wa.me/6282210497542" target="_blank" rel="noopener noreferrer">Tanya Guru via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Ruang Kelas Digital</h4>
+          <p style="font-size:0.92rem;">Portal pembelajaran Teknologi Informatika untuk akses materi dan pengumpulan tugas siswa.</p>
+          <a class="btn btn-wa btn-sm" href="https://wa.me/6282210497542" target="_blank" rel="noopener noreferrer">Chat WhatsApp Sekarang</a>
+        </div>
+        <div>
+          <h4>Portal Belajar</h4>
+          <ul class="footer-links">
+            <li><a href="tik-kelas-xi.html?kelas=XI+IPS+2">TIK Kelas XI (XI IPS 2)</a></li>
+            <li><a href="materi-tik.html">Katalog Materi TIK</a></li>
+            <li><a href="rekap-tugas.html">Rekap Tugas Guru</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navigasi Lainnya</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="kelas-tik.html">Program Kelas TIK</a></li>
+            <li><a href="tentang-kami.html">Tentang Kami</a></li>
+            <li><a href="cara-pesan.html">Panduan &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hubungi Guru / Admin</h4>
+          <ul class="footer-links">
+            <li>WhatsApp: <a href="https://wa.me/6282210497542" target="_blank" rel="noopener noreferrer"><strong>0822-1049-7542</strong></a></li>
+            <li>Alamat: Jl. Margonda Raya No. 142, Depok</li>
+            <li>Senin - Jumat: 09.00 - 20.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ruang Kelas Digital.</span>
+        <span>Portal Siswa &amp; Pengumpulan Tugas TIK.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6282210497542?text=Halo%20Guru%20Ruang%20Kelas%20Digital,%20saya%20ingin%20bertanya%20tentang%20materi%20atau%20tugas%20TIK." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Ruang Kelas Digital">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.13.08.74-.16 1.42z"/>
+    </svg>
+    <span class="wa-label">Chat WhatsApp</span>
+  </a>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portal.js"></script>
+</body>
+</html>

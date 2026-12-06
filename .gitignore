@@ -1,0 +1,7 @@
+# Uploads & runtime data (server PHP lokal)
+uploads/*
+!uploads/.gitkeep
+data/*.json
+*.log
+.DS_Store
+Thumbs.db
