@@ -232,7 +232,7 @@ for i, n in enumerate(daftar_nilai, start=1):
   };
 
   const CLASSES_BY_GRADE = {
-    "Kelas X": ["X IPA 1", "X IPA 2", "X IPS 1", "X IPS 2"],
+    "Kelas X": ["X1", "X2", "X3", "X4", "X5"],
     "Kelas XI": ["XI IPA 1", "XI IPA 2", "XI IPS 1", "XI IPS 2"],
     "Kelas XII": ["XII IPA 1", "XII IPA 2", "XII IPS 1", "XII IPS 2"]
   };
@@ -287,7 +287,9 @@ for i, n in enumerate(daftar_nilai, start=1):
     let activeClass = params.get("kelas") || "XI IPS 2";
     let activeGrade = activeClass.startsWith("XII")
       ? "Kelas XII"
-      : activeClass.startsWith("X ")
+      : activeClass.startsWith("XI")
+      ? "Kelas XI"
+      : activeClass.startsWith("X")
       ? "Kelas X"
       : "Kelas XI";
 
@@ -323,7 +325,7 @@ for i, n in enumerate(daftar_nilai, start=1):
       if (!classPillsBox) return;
       const list = CLASSES_BY_GRADE[activeGrade] || CLASSES_BY_GRADE["Kelas XI"];
       if (!list.includes(activeClass)) {
-        activeClass = list[list.length - 1];
+        activeClass = activeGrade === "Kelas XI" ? "XI IPS 2" : (list[0] || "XI IPS 2");
       }
       classPillsBox.innerHTML = list.map(function (cls) {
         const isActive = cls === activeClass ? " active" : "";
@@ -515,7 +517,7 @@ ${item.kontenHtml}
       gradeSelect.addEventListener("change", function () {
         activeGrade = gradeSelect.value;
         const list = CLASSES_BY_GRADE[activeGrade] || [];
-        activeClass = list[list.length - 1] || "XI IPS 2";
+        activeClass = activeGrade === "Kelas XI" ? "XI IPS 2" : (list[0] || "XI IPS 2");
         syncUrl();
         renderAll();
       });

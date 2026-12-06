@@ -1,4 +1,4 @@
-/* ==========================================================================
+ /* ==========================================================================
    Ruang Kelas Digital — Warm, Modern, Luxurious Informatics (TIK) Theme
    ========================================================================== */
 
@@ -531,6 +531,12 @@ p {
   box-shadow: var(--shadow-md);
 }
 
+@media (min-width: 961px) {
+  .stats-grid.stats-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .stat-item {
   display: flex;
   align-items: center;
@@ -743,6 +749,12 @@ p {
   box-shadow: var(--shadow-md);
 }
 
+@media (min-width: 961px) {
+  .stats-grid.stats-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .code-card-header {
   display: flex;
   align-items: center;
@@ -869,6 +881,12 @@ table.compare-table {
   border-radius: var(--radius-lg);
   padding: 2rem;
   box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 961px) {
+  .stats-grid.stats-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .form-grid {

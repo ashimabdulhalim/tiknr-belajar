@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-portal-root>
@@ -61,7 +62,7 @@
         </div>
         <span class="eyebrow mono">// RUANG BELAJAR &amp; PENGUMPULAN TUGAS</span>
         <h1>TIK <span data-active-grade>Kelas XI</span> — <span data-active-class style="color:var(--gold-400);">XI IPS 2</span></h1>
-        <p class="lead">Akses seluruh modul materi pembelajaran TIK, unduh ringkasan belajar, dan unggah file tugas Anda secara langsung sesuai kelas masing-masing.</p>
+        <p class="lead">Unggah file tugas mata pelajaran TIK Anda dan pantau daftar tugas yang telah terkumpul secara langsung sesuai kelas masing-masing.</p>
 
         <div class="class-selector-wrap">
           <label for="gradeSelect" style="font-size:0.86rem;font-weight:700;color:#cbd5eb;">Jenjang:</label>
@@ -80,14 +81,7 @@
 
     <!-- Ringkasan Cepat -->
     <div class="container stats-bar">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-icon">📚</div>
-          <div>
-            <div class="stat-value" data-materi-count>6 Modul</div>
-            <div class="stat-label">Materi siap dipelajari</div>
-          </div>
-        </div>
+      <div class="stats-grid stats-grid-3">
         <div class="stat-item">
           <div class="stat-icon">🏫</div>
           <div>
@@ -117,24 +111,13 @@
       <div class="container">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;">
           <div class="portal-tabs" style="margin-bottom:0;" role="tablist">
-            <button type="button" class="portal-tab-btn active" data-portal-tab="materi">1. Materi Pembelajaran</button>
-            <button type="button" class="portal-tab-btn" data-portal-tab="upload">2. Upload File Tugas</button>
-            <button type="button" class="portal-tab-btn" data-portal-tab="daftar">3. Daftar Tugas Terkumpul</button>
+            <button type="button" class="portal-tab-btn active" data-portal-tab="upload">1. Upload File Tugas</button>
+            <button type="button" class="portal-tab-btn" data-portal-tab="daftar">2. Daftar Tugas Terkumpul</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" data-jump-tab="upload">+ Upload Tugas Baru</button>
         </div>
 
-        <!-- Tab 1: Materi Pembelajaran -->
-        <div class="portal-panel active" data-portal-panel="materi">
-          <div class="section-header" style="margin-bottom:1.75rem;">
-            <h2>Materi Pembelajaran <span data-active-grade>Kelas XI</span> (<span data-active-class>XI IPS 2</span>)</h2>
-            <p class="lead">Klik <strong>Baca Materi</strong> untuk mempelajari isi bab lengkap langsung di layar, atau klik <strong>Unduh Modul</strong> untuk menyimpannya agar bisa dibaca offline.</p>
-          </div>
-          <div class="grid-3" data-portal-materi-grid></div>
-        </div>
-
-        <!-- Tab 2: Upload File Tugas -->
-        <div class="portal-panel" data-portal-panel="upload" id="upload-tugas">
+        <!-- Tab 1: Upload File Tugas -->
+        <div class="portal-panel active" data-portal-panel="upload" id="upload-tugas">
           <div class="split-grid" style="align-items:start;">
             <div class="form-card">
               <span class="eyebrow">Pengumpulan Tugas Online</span>
@@ -221,7 +204,7 @@
           </div>
         </div>
 
-        <!-- Tab 3: Daftar Tugas Terkumpul -->
+        <!-- Tab 2: Daftar Tugas Terkumpul -->
         <div class="portal-panel" data-portal-panel="daftar" id="daftar-tugas">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;">
             <div>
@@ -253,20 +236,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Modal Reader Materi -->
-  <div class="modal-backdrop" data-reader-modal role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-    <div class="modal-box modal-wide">
-      <button class="modal-close" type="button" data-reader-close aria-label="Tutup materi">×</button>
-      <span class="eyebrow mono" data-reader-kode>BAB TIK</span>
-      <h2 id="readerTitle" data-reader-title>Judul Materi</h2>
-      <div data-reader-body></div>
-      <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
-        <button type="button" class="btn btn-navy" data-reader-download>Unduh Ringkasan (.html)</button>
-        <a class="btn btn-wa" data-reader-wa href="https://wa.me/6282210497542" target="_blank" rel="noopener noreferrer">Tanya Guru via WhatsApp</a>
-      </div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container">
