@@ -205,21 +205,217 @@
     }
   ];
 
+  const CAPCUT_MODULES = [
+    {
+      id: "capcut-pertemuan-1",
+      pertemuan: "Pertemuan 1",
+      format: "PPTX",
+      slideCount: "12 Slide",
+      judul: "Teori Navigasi Workspace & Aturan Dasar Pemotongan Video",
+      ringkas:
+        "Memahami sejarah CapCut & ByteDance, pembuatan akun & 4 tools Home Screen, 6 elemen anatomi workspace, teknik pemotongan Cut-to-Cut (Split, Delete Left/Right), alat presisi timeline, tools manipulasi objek, serta Compound Clip & Footage.",
+      file: "materi/kelas-xi/bab-2-capcut/pertemuan-1-navigasi-workspace-dan-pemotongan-video.pptx",
+      fileName: "Pertemuan-1-Navigasi-Workspace-dan-Pemotongan-Video-CapCut.pptx",
+      kontenHtml: `
+        <div class="lesson-block">
+          <h4>1. Sejarah CapCut, Akun &amp; Home Screen</h4>
+          <p>CapCut dirilis oleh <strong>ByteDance</strong> (didirikan Zhang Yiming pada 2012) pada <strong>April 2020</strong> sebagai aplikasi editing video yang ramah pemula.</p>
+          <ul class="check-list">
+            <li>Daftar / login di CapCut Online atau aplikasi melalui Google, TikTok, Facebook, atau Email.</li>
+            <li><strong>Tools Utama Home Screen:</strong> <em>New Project</em> (proyek baru), <em>Templates</em> (gaya video siap pakai), dan <em>Auto Cut</em> (editing otomatis).</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Anatomi Workspace &amp; Memasukkan Media</h4>
+          <ul class="check-list">
+            <li><strong>6 Elemen Workspace:</strong> <em>Project Editor</em>, <em>Menu</em> (Import, Audio, Text, Stickers, Effects, Transitions, Filters, Adjustment), <em>Timeline</em>, <em>Panel Pratinjau</em>, <em>Panel Atribut</em> (saat footage diklik), dan <em>Menu Rasio</em> (16:9, 1:1, 9:16, custom).</li>
+            <li><strong>Import vs Replace:</strong> <em>Import</em> menambahkan file video/gambar/audio ke proyek; <em>Replace</em> mengganti file di timeline tanpa menghapus efek yang sudah dipasang.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Teknik Pemotongan Cut-to-Cut &amp; Alat Presisi Timeline</h4>
+          <ul class="check-list">
+            <li><strong>Split:</strong> Memotong klip menjadi beberapa segmen pada posisi kursor tanpa menghapus bagian mana pun.</li>
+            <li><strong>Delete Left / Delete Right:</strong> Menghapus seluruh bagian video di sebelah kiri atau kanan kursor pada timeline.</li>
+            <li><strong>Alat Bantu Presisi:</strong> <em>Magnet Tool</em>, <em>Snap Tool</em>, <em>Layering</em> (urutan atas/bawah), dan <em>Crop Ratio</em>.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>4. Tools Manipulasi Objek, Compound Clip &amp; Pacing</h4>
+          <ul class="check-list">
+            <li><strong>Orientasi &amp; Gerak:</strong> <em>Rotate</em> (90°/180°), <em>Mirror</em> (efek cermin), <em>Reverse</em> (putar mundur), dan <em>Freeze</em> (efek beku).</li>
+            <li><strong>Posisi &amp; Tampilan:</strong> <em>Transform</em>, <em>Scale</em>, <em>Alignment</em>, <em>Blending</em>, <em>Opacity</em>, dan <em>Animation</em> (In, Out, Combo).</li>
+            <li><strong>Compound Clip &amp; Footage:</strong> <em>Compound Clip</em> menggabungkan beberapa elemen jadi satu klip agar mudah diedit bersamaan; <em>Footage</em> adalah rekaman video mentah.</li>
+            <li><strong>Pentingnya Durasi Klip:</strong> Pembatasan durasi menjaga ritme (<em>pacing</em>) video agar tidak membosankan penonton.</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: "capcut-pertemuan-2",
+      pertemuan: "Pertemuan 2",
+      format: "PPTX",
+      slideCount: "7 Slide",
+      judul: "Tipografi Video Tingkat Lanjut",
+      ringkas:
+        "Memilih font tegas (Montserrat & Anton) untuk judul/hook video, menerapkan fungsi penekanan visual (Outline, Shadow/Glow, Pop/Bounce Animation, Highlight Warna), menggunakan Auto Caption, dan menjaga keterbacaan maksimal 2 jenis font.",
+      file: "materi/kelas-xi/bab-2-capcut/pertemuan-2-tipografi-video-tingkat-lanjut.pptx",
+      fileName: "Pertemuan-2-Tipografi-Video-Tingkat-Lanjut-CapCut.pptx",
+      kontenHtml: `
+        <div class="lesson-block">
+          <h4>1. Pemilihan Font Tegas (Montserrat &amp; Anton)</h4>
+          <ul class="check-list">
+            <li><strong>Bold &amp; Sans-Serif:</strong> Bobot huruf tebal tetap terbaca jelas di layar kecil seperti ponsel.</li>
+            <li><strong>Geometris &amp; Kontras Tinggi:</strong> Memberi kesan modern dan menonjol dari latar video.</li>
+            <li><strong>Tips Praktik:</strong> Gunakan font tegas hanya pada <strong>judul / hook utama</strong>, bukan pada seluruh teks isi.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Fungsi Penekanan Visual (Text Effects &amp; Animation)</h4>
+          <ul class="check-list">
+            <li><strong>Outline / Stroke:</strong> Garis tepi agar teks tetap terbaca di atas latar video yang ramai.</li>
+            <li><strong>Shadow / Glow:</strong> Bayangan atau cahaya untuk memberi kedalaman (<em>depth</em>).</li>
+            <li><strong>Pop / Bounce Animation:</strong> Animasi masuk dinamis pada kata kunci agar penonton tetap fokus.</li>
+            <li><strong>Highlight Warna:</strong> Blok warna di belakang teks untuk menegaskan istilah penting.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Otomatisasi Teks: Auto Caption</h4>
+          <ul class="check-list">
+            <li>Mengonversi suara narasi video menjadi teks/subtitle otomatis (<em>speech-to-text</em>).</li>
+            <li>Menghemat waktu produksi dan meningkatkan aksesibilitas bagi penonton tanpa suara (<em>silent viewing</em>) maupun penyandang tunarungu.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>4. Aturan Dasar Keterbacaan (Readability)</h4>
+          <ul class="check-list">
+            <li>Gunakan <strong>maksimal 2 jenis font</strong> dalam satu video (1 tegas untuk judul, 1 netral untuk isi).</li>
+            <li>Terapkan efek secara konsisten dan hindari menumpuk terlalu banyak efek pada satu teks.</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: "capcut-pertemuan-3",
+      pertemuan: "Pertemuan 3",
+      format: "PPTX",
+      slideCount: "10 Slide",
+      judul: "Sinematografi Digital & Audio CapCut",
+      ringkas:
+        "Mempelajari tiga teknik transisi sinematik (Fade, Dissolve, Masking), logika Beat Sync, pengaturan volume (Fade In/Out, Ekstrak Audio), pengubah suara (Voice Filter, Voice Character, Speech to Song), penjernih audio (Enhance Voice, Reduce Noise), Sound Effect, dan Audio Spectrum.",
+      file: "materi/kelas-xi/bab-2-capcut/pertemuan-3-sinematografi-dan-audio-capcut.pptx",
+      fileName: "Pertemuan-3-Sinematografi-dan-Audio-CapCut.pptx",
+      kontenHtml: `
+        <div class="lesson-block">
+          <h4>1. Tiga Teknik Dasar Transisi Sinematik</h4>
+          <ul class="check-list">
+            <li><strong>Fade:</strong> Gambar berubah bertahap menuju warna solid (umumnya hitam) sebagai pembuka atau penutup adegan.</li>
+            <li><strong>Dissolve:</strong> Klip lama memudar bersamaan klip baru muncul untuk perpindahan halus dan menyatu.</li>
+            <li><strong>Masking:</strong> Menggunakan bentuk/objek sebagai "jendela" untuk menyingkap klip berikutnya secara kreatif.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Logika Beat Sync &amp; Dampak Ketidakselarasan</h4>
+          <p><strong>Beat Sync</strong> menyelaraskan ketukan musik latar (BGM) dengan titik potong gambar, transisi, atau gerakan agar ritme audio-visual terasa menyatu. Jika tidak selaras, perpindahan gambar terasa janggal dan mengganggu fokus penonton.</p>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Fitur Pengolahan &amp; Penjernih Audio CapCut</h4>
+          <ul class="check-list">
+            <li><strong>Volume &amp; Track:</strong> <em>Fade In &amp; Fade Out</em> menghaluskan awal/akhir audio; <em>Ekstrak Audio</em> memisahkan suara video menjadi track tersendiri.</li>
+            <li><strong>Karakter Suara:</strong> <em>Voice Filter</em>, <em>Voice Character</em> (Sananta, Dilly, Elf), serta <em>Speech to Song</em>.</li>
+            <li><strong>Penjernih Audio:</strong> <em>Enhance Voice</em> memperjelas suara utama, <em>Reduce Noise</em> membersihkan kebisingan latar belakang.</li>
+            <li><strong>Pendukung &amp; Visual:</strong> <em>Sound Effect</em> bawaan (tepuk tangan, langkah kaki, notifikasi) dan <em>Audio Spectrum</em> (grafik batang bergerak mengikuti frekuensi &amp; amplitudo).</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: "capcut-pertemuan-4",
+      pertemuan: "Pertemuan 4",
+      format: "PPTX",
+      slideCount: "7 Slide",
+      judul: "Adjustment Color & Color Grading",
+      ringkas:
+        "Mengenal Adjustment Color manual (exposure, contrast, saturation, tone), perbedaan metode Destruktif (Panel Utama) vs Non-Destruktif (Klik Langsung pada Footage), atmosfer warna Warm vs Cool, serta menjaga konsistensi warna antar-klip.",
+      file: "materi/kelas-xi/bab-2-capcut/pertemuan-4-adjustment-color-dan-color-grading.pptx",
+      fileName: "Pertemuan-4-Adjustment-Color-dan-Color-Grading-CapCut.pptx",
+      kontenHtml: `
+        <div class="lesson-block">
+          <h4>1. Konsep Dasar Adjustment Color</h4>
+          <p><strong>Adjustment Color</strong> adalah teknik <em>color grading</em> manual (bukan preset/template instan) di mana editor mengatur sendiri parameter seperti <em>exposure, contrast, saturation</em>, dan <em>tone</em> warna sesuai visi kreatif video.</p>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Metode Destruktif vs Non-Destruktif</h4>
+          <ul class="check-list">
+            <li><strong>Panel Utama (Destruktif):</strong> Diterapkan langsung ke timeline dan mengubah warna asli footage secara permanen (hanya bisa dikembalikan lewat Undo).</li>
+            <li><strong>Klik Langsung pada Footage (Non-Destruktif):</strong> Membentuk lapisan (<em>layer</em>) adjustment baru di atas footage, sehingga warna asli tetap utuh dan bisa dipulihkan kapan saja.</li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Atmosfer Warna &amp; Konsistensi Antar-Klip</h4>
+          <ul class="check-list">
+            <li><strong>Tone Hangat (Warm):</strong> Memberikan kesan ceria, hangat, dan energik untuk video ringan/personal.</li>
+            <li><strong>Tone Dingin (Cool):</strong> Menghadirkan kesan formal, tenang, dan serius untuk video dokumenter/profesional.</li>
+            <li><strong>Konsistensi Timeline:</strong> Color grading idealnya dilakukan di tahap akhir setelah seluruh klip digabungkan agar tone warna antar-klip selaras.</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: "capcut-pertemuan-5",
+      pertemuan: "Pertemuan 5",
+      format: "PPTX",
+      slideCount: "6 Slide",
+      judul: "Keyframe, Speed Ramp, Smart Cutout & Stabilize",
+      ringkas:
+        "Memahami pengaturan kecepatan berbasis kurva (Speed Ramp / Velocity), fungsi & 6 kegunaan Keyframe (Movement, Color Grading, Masking, Audio, Efek Video, Opacity), teknik isolasi objek Smart Cutout, serta fitur Stabilize.",
+      file: "materi/kelas-xi/bab-2-capcut/pertemuan-5-keyframe-speed-ramp-smart-cutout-stabilize.pptx",
+      fileName: "Pertemuan-5-Keyframe-Speed-Ramp-Smart-Cutout-Stabilize.pptx",
+      kontenHtml: `
+        <div class="lesson-block">
+          <h4>1. Speed Ramp (Velocity)</h4>
+          <p>Mengatur perubahan kecepatan klip menggunakan <strong>kurva</strong> (bukan kecepatan konstan) untuk menciptakan efek slow-motion dramatis pada momen penting lalu mempercepatnya kembali secara dinamis.</p>
+        </div>
+        <div class="lesson-block">
+          <h4>2. Fungsi &amp; 6 Kegunaan Keyframe</h4>
+          <p><strong>Keyframe</strong> adalah titik referensi untuk mengubah parameter elemen atau audio secara bertahap dari satu waktu ke waktu lainnya (posisi, skala, rotasi, opacity, dan efek).</p>
+          <ul class="check-list">
+            <li><strong>Movement</strong> (pergerakan posisi/skala/rotasi) &amp; <strong>Opacity</strong> (transparansi)</li>
+            <li><strong>Color Grading</strong> &amp; <strong>Efek Video</strong> bertahap</li>
+            <li><strong>Tutupi / Masking</strong> &amp; pengaturan volume <strong>Audio / Suara</strong></li>
+          </ul>
+        </div>
+        <div class="lesson-block">
+          <h4>3. Smart Cutout &amp; Stabilize</h4>
+          <ul class="check-list">
+            <li><strong>Auto Removal:</strong> Pemisahan subjek utama dari background secara otomatis berbasis AI.</li>
+            <li><strong>Custom Removal:</strong> Menandai area subjek yang ingin dipertahankan secara manual.</li>
+            <li><strong>Chroma Key:</strong> Menghapus warna latar solid seperti <em>green screen</em>.</li>
+            <li><strong>Stabilize:</strong> Meminimalkan getaran atau guncangan pada footage agar video lebih halus (catatan: hanya meminimalkan, bukan menghilangkan sepenuhnya).</li>
+          </ul>
+        </div>
+      `
+    }
+  ];
+
   const BAB_INFO = {
     canva: {
       eyebrow: "LEVEL 3 • KELAS XI — BAB 1",
       title: "Bab 1: Materi Canva (Pertemuan 1 – 5)",
-      subtitle: "Klik \"Baca Materi\" untuk membaca ringkasan & preview slide PDF, atau klik \"Download Modul\" untuk mengunduh file presentasi aslinya."
+      subtitle: "Klik \"Baca Materi\" untuk membaca ringkasan & preview slide PDF, atau klik \"Download Modul\" untuk mengunduh file presentasi aslinya.",
+      modules: CANVA_MODULES
     },
     capcut: {
       eyebrow: "LEVEL 3 • KELAS XI — BAB 2",
-      title: "Bab 2: Materi CapCut",
-      subtitle: "Daftar modul pembelajaran video editing dengan CapCut."
+      title: "Bab 2: Materi CapCut (Pertemuan 1 – 5)",
+      subtitle: "Klik \"Baca Materi\" untuk membaca ringkasan lengkap materi per slide, atau klik \"Download Modul\" untuk mengunduh file presentasi PowerPoint (.pptx) aslinya.",
+      modules: CAPCUT_MODULES
     },
     html: {
       eyebrow: "LEVEL 3 • KELAS XI — BAB 3",
       title: "Bab 3: Materi HTML",
-      subtitle: "Daftar modul pemrograman web dasar menggunakan HTML."
+      subtitle: "Daftar modul pemrograman web dasar menggunakan HTML.",
+      modules: null
     }
   };
 
@@ -236,16 +432,19 @@
   const modalClose = document.querySelector("[data-materi-modal-close]");
   const viewTabButtons = document.querySelectorAll("[data-modal-view-tab]");
 
+  const modalTabs = document.querySelector("[data-materi-modal] .portal-tabs");
+
   if (!level3Panel || !babButtons.length) return;
 
-  function renderCanvaModules() {
-    const rowsHtml = CANVA_MODULES.map(function (item) {
+  function renderModuleList(modules) {
+    const rowsHtml = modules.map(function (item) {
+      const formatLabel = item.format || "PDF";
       return `
         <article class="module-row">
           <div class="module-info">
             <div class="module-meta">
               <span class="card-badge gold mono" style="margin-bottom:0;">${item.pertemuan}</span>
-              <span class="card-badge mono" style="margin-bottom:0;">PDF • ${item.slideCount}</span>
+              <span class="card-badge mono" style="margin-bottom:0;">${formatLabel} • ${item.slideCount}</span>
             </div>
             <h4>${item.pertemuan}: ${item.judul}</h4>
             <p>${item.ringkas}</p>
@@ -281,7 +480,7 @@
       btn.setAttribute("aria-pressed", String(isSelected));
     });
 
-    const bodyHtml = babKey === "canva" ? renderCanvaModules() : renderEmptyBab(info.title);
+    const bodyHtml = info.modules ? renderModuleList(info.modules) : renderEmptyBab(info.title);
 
     level3Panel.innerHTML = `
       <div class="level3-header">
@@ -294,15 +493,17 @@
       ${bodyHtml}
     `;
 
-    level3Panel.querySelectorAll("[data-read-module]").forEach(function (readBtn) {
-      readBtn.addEventListener("click", function () {
-        const modId = readBtn.getAttribute("data-read-module");
-        const mod = CANVA_MODULES.find(function (m) {
-          return m.id === modId;
+    if (info.modules) {
+      level3Panel.querySelectorAll("[data-read-module]").forEach(function (readBtn) {
+        readBtn.addEventListener("click", function () {
+          const modId = readBtn.getAttribute("data-read-module");
+          const mod = info.modules.find(function (m) {
+            return m.id === modId;
+          });
+          if (mod) openModuleModal(mod, info.title);
         });
-        if (mod) openModuleModal(mod);
       });
-    });
+    }
 
     if (shouldScroll) {
       level3Panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -321,16 +522,29 @@
     }
   }
 
-  function openModuleModal(mod) {
+  function openModuleModal(mod, babTitle) {
     if (!modal) return;
-    if (modalBadge) modalBadge.textContent = "Kelas XI • Bab 1: Canva • " + mod.pertemuan;
+    const isPdf = mod.file.toLowerCase().endsWith(".pdf");
+    const formatLabel = mod.format || (isPdf ? "PDF" : "PPTX");
+
+    if (modalBadge) modalBadge.textContent = "Kelas XI • " + babTitle.replace(/\s*\(.*\)$/, "") + " • " + mod.pertemuan;
     if (modalTitle) modalTitle.textContent = mod.pertemuan + ": " + mod.judul;
     if (modalSummaryView) modalSummaryView.innerHTML = mod.kontenHtml;
-    if (modalPdfFrame) modalPdfFrame.setAttribute("src", mod.file + "#view=FitH");
-    if (modalOpenTab) modalOpenTab.setAttribute("href", mod.file);
+
+    if (modalTabs) {
+      modalTabs.style.display = isPdf ? "flex" : "none";
+    }
+    if (modalPdfFrame) {
+      modalPdfFrame.setAttribute("src", isPdf ? mod.file + "#view=FitH" : "about:blank");
+    }
+    if (modalOpenTab) {
+      modalOpenTab.style.display = isPdf ? "inline-flex" : "none";
+      modalOpenTab.setAttribute("href", isPdf ? mod.file : "#");
+    }
     if (modalDownload) {
       modalDownload.setAttribute("href", mod.file);
       modalDownload.setAttribute("download", mod.fileName);
+      modalDownload.textContent = "Download Modul (" + formatLabel + ")";
     }
     switchModalView("summary");
     modal.classList.add("open");
