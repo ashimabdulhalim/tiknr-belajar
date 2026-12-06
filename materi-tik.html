@@ -56,14 +56,118 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb"><a href="index.html">Beranda</a> / <span>Materi TIK</span></div>
-        <h1>Materi TIK</h1>
+        <h1>Materi TIK — SMA IT Nururrahman</h1>
+        <p class="lead">Pilih tingkat kelas dan bab pembelajaran di bawah ini untuk membaca ringkasan materi atau mengunduh modul presentasi setiap pertemuan.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container"></div>
+      <div class="container">
+        <!-- Level 1: Pilihan Tingkat Kelas -->
+        <div class="hierarchy-block" aria-labelledby="level1Title">
+          <div class="hierarchy-head">
+            <div>
+              <span class="eyebrow mono">LEVEL 1 • PILIHAN TINGKAT KELAS</span>
+              <h2 id="level1Title">Pilih Tingkat Kelas</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card class-level-card is-disabled" aria-disabled="true">
+              <span class="card-badge muted">Belum Tersedia</span>
+              <h3>Kelas X</h3>
+              <p>Materi pembelajaran TIK untuk tingkat Kelas X sedang dalam tahap penyusunan.</p>
+              <button class="btn btn-disabled btn-block" type="button" disabled aria-disabled="true">Segera Hadir</button>
+            </article>
+
+            <article class="card class-level-card is-active">
+              <span class="card-badge gold">Aktif • Dipilih</span>
+              <h3>Kelas XI</h3>
+              <p>Akses cabang materi pembelajaran TIK Kelas XI: Desain Grafis Canva, Editing CapCut, dan Dasar HTML.</p>
+              <button class="btn btn-primary btn-block" type="button" aria-pressed="true">Kelas Aktif ✓</button>
+            </article>
+
+            <article class="card class-level-card is-disabled" aria-disabled="true">
+              <span class="card-badge muted">Belum Tersedia</span>
+              <h3>Kelas XII</h3>
+              <p>Materi pembelajaran TIK untuk tingkat Kelas XII sedang dalam tahap penyusunan.</p>
+              <button class="btn btn-disabled btn-block" type="button" disabled aria-disabled="true">Segera Hadir</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Level 2: Cabang Bab di Dalam Kelas XI -->
+        <div class="hierarchy-block" aria-labelledby="level2Title">
+          <div class="hierarchy-head">
+            <div>
+              <span class="eyebrow mono">LEVEL 2 • CABANG BAB KELAS XI</span>
+              <h2 id="level2Title">Pilih Bab Materi (Kelas XI)</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card card-featured bab-card" role="button" tabindex="0" data-bab-card="canva" aria-pressed="false">
+              <span class="card-badge gold mono">BAB 1 • 5 PERTEMUAN</span>
+              <h3>Bab 1: Materi Canva</h3>
+              <p>Pengenalan &amp; navigasi Canva, dasar desain grafis &amp; AI, desain poster, manipulasi gambar, serta animasi presentasi.</p>
+              <span class="btn btn-primary btn-sm" style="margin-top:auto;">Lihat Pertemuan 1–5 →</span>
+            </article>
+
+            <article class="card bab-card" role="button" tabindex="0" data-bab-card="capcut" aria-pressed="false">
+              <span class="card-badge mono">BAB 2 • SEGERA HADIR</span>
+              <h3>Bab 2: Materi CapCut</h3>
+              <p>Teknik penyuntingan video, tipografi visual, sinematografi, color adjustment, dan animasi keyframe.</p>
+              <span class="btn btn-outline btn-sm" style="margin-top:auto;">Lihat Info Bab →</span>
+            </article>
+
+            <article class="card bab-card" role="button" tabindex="0" data-bab-card="html" aria-pressed="false">
+              <span class="card-badge mono">BAB 3 • SEGERA HADIR</span>
+              <h3>Bab 3: Materi HTML</h3>
+              <p>Pengenalan struktur dokumen web HTML, elemen teks, gambar, tautan, tabel, dan halaman web sederhana.</p>
+              <span class="btn btn-outline btn-sm" style="margin-top:auto;">Lihat Info Bab →</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Level 3: Daftar Modul / Pertemuan -->
+        <div class="level3-panel" id="level3Panel" aria-live="polite">
+          <div class="empty-bab-box">
+            <span class="card-badge mono">LEVEL 3 • DAFTAR MODUL</span>
+            <h4>Pilih salah satu Bab di atas</h4>
+            <p>Klik kartu <strong>Bab 1: Materi Canva</strong> untuk membuka daftar materi Pertemuan 1 sampai Pertemuan 5 yang siap dibaca dan diunduh.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- Modal Baca Materi & Preview PDF -->
+  <div class="modal-backdrop" data-materi-modal role="dialog" aria-modal="true" aria-labelledby="materiModalTitle">
+    <div class="modal-box modal-wide">
+      <button class="modal-close" type="button" data-materi-modal-close aria-label="Tutup jendela materi">×</button>
+      <span class="eyebrow mono" data-modal-badge>Kelas XI • Bab 1: Canva</span>
+      <h3 id="materiModalTitle" data-modal-title>Detail Materi</h3>
+
+      <div class="portal-tabs" style="margin: 1rem 0 1.25rem;" role="tablist">
+        <button type="button" class="portal-tab-btn active" data-modal-view-tab="summary">Ringkasan Materi</button>
+        <button type="button" class="portal-tab-btn" data-modal-view-tab="pdf">Preview Slide PDF</button>
+      </div>
+
+      <div data-modal-summary-view></div>
+
+      <div data-modal-pdf-view style="display:none;">
+        <iframe class="pdf-preview-frame" data-modal-pdf-frame title="Preview Slide Modul PDF" src="about:blank"></iframe>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin:0.65rem 0 0;">
+          Jika preview PDF tidak tampil di browser HP Anda, klik tombol <strong>Buka PDF Layar Penuh</strong> atau <strong>Download Modul</strong> di bawah.
+        </p>
+      </div>
+
+      <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+        <a class="btn btn-primary" data-modal-download href="#" download>Download Modul (PDF)</a>
+        <a class="btn btn-outline" data-modal-open-tab href="#" target="_blank" rel="noopener noreferrer">Buka PDF Layar Penuh</a>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -113,5 +217,6 @@
   </a>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/materi.js"></script>
 </body>
 </html>
