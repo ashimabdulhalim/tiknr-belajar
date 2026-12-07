@@ -6,9 +6,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $nama = trim((string) ($_POST['nama_siswa'] ?? ''));
-$nis = trim((string) ($_POST['nis'] ?? ''));
 $jenjang = trim((string) ($_POST['jenjang'] ?? 'Kelas XI'));
 $kelas = trim((string) ($_POST['kelas'] ?? ''));
+$bab = trim((string) ($_POST['bab'] ?? ''));
 $judulTugas = trim((string) ($_POST['judul_tugas'] ?? ''));
 $catatan = trim((string) ($_POST['catatan'] ?? ''));
 
@@ -62,9 +62,9 @@ if (!move_uploaded_file($file['tmp_name'], $destPath)) {
 $record = [
     'id' => $id,
     'nama_siswa' => $nama,
-    'nis' => $nis,
     'jenjang' => $jenjang,
     'kelas' => $kelas,
+    'bab' => $bab,
     'judul_tugas' => $judulTugas,
     'catatan' => $catatan,
     'original_filename' => $originalName,

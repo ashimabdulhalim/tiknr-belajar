@@ -1607,3 +1607,38 @@ table.compare-table {
     height: 340px;
   }
 }
+
+/* ==========================================================================
+   Form Upload Bertingkat (Langkah 1-5) & Target Drive Hint
+   ========================================================================== */
+.step-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.step-badge {
+  display: inline-block;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--gold-100);
+  color: #96620f;
+}
+
+.drive-target-hint {
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border-soft);
+  font-size: 0.82rem;
+  color: var(--text-body);
+}
+
+.drive-target-hint strong {
+  color: var(--navy-900);
+}

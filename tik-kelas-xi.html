@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TIK Kelas XI — Ruang Kelas Digital</title>
-  <meta name="description" content="Portal pembelajaran TIK Ruang Kelas Digital untuk mengakses materi pembelajaran dan mengunggah file tugas siswa secara online.">
+  <title>Portal &amp; Upload Tugas — Ruang Kelas Digital</title>
+  <meta name="description" content="Portal pembelajaran TIK SMAIT Pesantren Nururrahman untuk mengumpulkan tugas Kelas X, XI, dan XII ke Google Drive.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@
         </div>
         <span class="eyebrow mono">// RUANG BELAJAR &amp; PENGUMPULAN TUGAS</span>
         <h1>TIK <span data-active-grade>Kelas XI</span> — <span data-active-class style="color:var(--gold-400);">XI IPS 2</span></h1>
-        <p class="lead">Unggah file tugas mata pelajaran TIK Anda dan pantau daftar tugas yang telah terkumpul secara langsung sesuai kelas masing-masing.</p>
+        <p class="lead">Aktif untuk Kelas X, XI, dan XII. Pilih kelas, kategori bab, dan judul tugas Anda untuk mengunggah berkas langsung ke folder Google Drive kelas.</p>
 
         <div class="class-selector-wrap">
           <label for="gradeSelect" style="font-size:0.86rem;font-weight:700;color:#cbd5eb;">Jenjang:</label>
@@ -127,52 +127,65 @@
               <form class="form-grid" data-upload-form enctype="multipart/form-data">
                 <input type="hidden" name="jenjang" value="Kelas XI" data-form-jenjang>
 
-                <div class="grid-2" style="gap:1rem;">
-                  <div class="form-group">
-                    <label for="namaSiswa">Nama Lengkap Siswa *</label>
-                    <input id="namaSiswa" name="nama_siswa" type="text" placeholder="Contoh: Raka Pratama" required>
-                  </div>
-                  <div class="form-group">
-                    <label for="nisSiswa">NIS / Absen (Opsional)</label>
-                    <input id="nisSiswa" name="nis" type="text" placeholder="Contoh: 20261108 / No. 14">
-                  </div>
+                <div class="form-group">
+                  <label for="namaSiswa" class="step-label">
+                    <span class="step-badge">Langkah 1</span>
+                    <span>Nama Lengkap Siswa *</span>
+                  </label>
+                  <input id="namaSiswa" name="nama_siswa" type="text" placeholder="Contoh: Raka Pratama" required>
                 </div>
 
                 <div class="grid-2" style="gap:1rem;">
                   <div class="form-group">
-                    <label for="kelasSelect">Kelas *</label>
+                    <label for="kelasSelect" class="step-label">
+                      <span class="step-badge">Langkah 2</span>
+                      <span>Kelas *</span>
+                    </label>
                     <select id="kelasSelect" name="kelas" data-form-kelas required></select>
                   </div>
                   <div class="form-group">
-                    <label for="judulTugas">Pilih Tugas *</label>
-                    <select id="judulTugas" name="judul_tugas" required>
-                      <option value="">-- Pilih Judul Tugas --</option>
-                      <option value="Tugas 1: Flowchart &amp; Algoritma">Tugas 1: Flowchart &amp; Algoritma</option>
-                      <option value="Tugas 2: Program Python Percabangan">Tugas 2: Program Python Percabangan</option>
-                      <option value="Tugas 3: Pengolahan Data Spreadsheet">Tugas 3: Pengolahan Data Spreadsheet</option>
-                      <option value="Tugas 4: Halaman Web HTML &amp; CSS">Tugas 4: Halaman Web HTML &amp; CSS</option>
-                      <option value="Tugas 5: Jaringan &amp; Keamanan Siber">Tugas 5: Jaringan &amp; Keamanan Siber</option>
-                      <option value="Tugas Lainnya / Remedial">Tugas Lainnya / Remedial</option>
+                    <label for="babSelect" class="step-label">
+                      <span class="step-badge">Langkah 3</span>
+                      <span>Kategori / Judul Bab *</span>
+                    </label>
+                    <select id="babSelect" name="bab" data-form-bab required>
+                      <option value="">-- Pilih Kategori / Bab --</option>
                     </select>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label>File Tugas * <small style="font-weight:500;color:var(--text-muted);">(PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, JPG/PNG — Maks. 10 MB)</small></label>
+                  <label for="judulTugas" class="step-label">
+                    <span class="step-badge">Langkah 4</span>
+                    <span>Pilih Tugas *</span>
+                  </label>
+                  <select id="judulTugas" name="judul_tugas" data-form-task required>
+                    <option value="">-- Pilih Tugas --</option>
+                  </select>
+                  <div class="drive-target-hint" data-drive-target>
+                    Tujuan Google Drive akan menyesuaikan Kelas, Bab, dan Tugas yang dipilih.
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="step-label">
+                    <span class="step-badge">Langkah 5</span>
+                    <span>File Tugas * <small style="font-weight:500;color:var(--text-muted);">(PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, JPG/PNG — Maks. 15 MB)</small></span>
+                  </label>
                   <div class="dropzone" data-dropzone>
                     <div class="dropzone-icon">
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     </div>
                     <strong>Klik untuk memilih file atau seret file ke sini</strong>
-                    <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.25rem;">Mendukung dokumen, kode program, arsip ZIP, dan foto hasil kerja</div>
-                    <input type="file" name="file_tugas" data-file-input accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.txt,.py,.html,.css,.js,.jpg,.jpeg,.png" style="display:none;">
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.25rem;">Mendukung PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, dan gambar JPG/PNG (Maks. 15 MB)</div>
+                    <input type="file" name="file_tugas" data-file-input accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.py,.html,.jpg,.jpeg,.png" style="display:none;">
                     <div class="file-chip" data-file-chip style="display:none;"></div>
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="catatanSiswa">Catatan untuk Guru (Opsional)</label>
-                  <textarea id="catatanSiswa" name="catatan" rows="2" placeholder="Misal: Saya menggunakan Python 3 dan sudah diuji di laptop."></textarea>
+                  <textarea id="catatanSiswa" name="catatan" rows="2" placeholder="Misal: Poster sudah diekspor dalam format PDF kualitas tinggi."></textarea>
                 </div>
 
                 <button class="btn btn-primary btn-block" type="submit" data-upload-submit>Kirim &amp; Upload Tugas Sekarang</button>
@@ -184,12 +197,12 @@
               <article class="card" style="margin-bottom:1.25rem;">
                 <span class="card-badge gold">Panduan Upload Tugas</span>
                 <h3>Tips Agar Tugas Cepat Dinilai</h3>
-                <ul class="check-list">
-                  <li>Pastikan kelas yang dipilih sesuai (misalnya <strong><span data-active-class>XI IPS 2</span></strong>).</li>
-                  <li>Beri nama file yang jelas sebelum diunggah, misal <code>Tugas2_Nama_XIIPS2.pdf</code>.</li>
-                  <li>Setelah klik kirim, tunggu hingga muncul kotak konfirmasi hijau.</li>
-                  <li>Cek tab <strong>Daftar Tugas Terkumpul</strong> untuk memastikan file Anda sudah masuk.</li>
-                </ul>
+              <ul class="check-list">
+                <li>Isi <strong>Nama Lengkap</strong>, pilih <strong>Kelas</strong>, lalu pilih <strong>Bab</strong> dan <strong>Tugas</strong> yang sesuai.</li>
+                <li>Beri nama file yang jelas sebelum diunggah, misal <code>Tugas1_Poster_Nama_XIIPS2.pdf</code>.</li>
+                <li>Setelah klik kirim, tunggu hingga muncul kotak konfirmasi hijau.</li>
+                <li>Cek tab <strong>Daftar Tugas Terkumpul</strong> untuk memastikan berkas Anda sudah masuk.</li>
+              </ul>
                 <a class="btn btn-wa btn-block" href="https://wa.me/6282210497542?text=Halo%20Guru%20Ruang%20Kelas%20Digital,%20saya%20mengalami%20kendala%20saat%20mengunggah%20file%20tugas%20TIK." target="_blank" rel="noopener noreferrer">
                   Ada Kendala Upload? Chat WhatsApp
                 </a>
@@ -219,7 +232,7 @@
               <thead>
                 <tr>
                   <th>Nama Siswa</th>
-                  <th>Judul Tugas</th>
+                  <th>Bab &amp; Judul Tugas</th>
                   <th>Berkas</th>
                   <th>Waktu Unggah</th>
                   <th>Aksi</th>
@@ -285,6 +298,7 @@
   </a>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/drive-config.js"></script>
   <script src="assets/js/portal.js"></script>
 </body>
 </html>

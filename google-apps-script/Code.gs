@@ -2,20 +2,28 @@
 // Google Apps Script — Backend Upload Tugas ke Google Drive & Google Sheets
 // Ruang Kelas Digital — SMAIT Pesantren Nururrahman
 //
-// Cara pakai:
-// 1. Buat Google Sheet baru di Google Drive Anda.
-// 2. Klik menu: Ekstensi (Extensions) -> Apps Script.
-// 3. Hapus semua isi Code.gs bawaan, lalu tempel seluruh kode ini dan Simpan.
-// 4. Klik Terapkan (Deploy) -> Deployment baru (New deployment).
-//    - Jenis: Aplikasi web (Web app)
-//    - Jalankan sebagai (Execute as): Saya (Me)
-//    - Yang memiliki akses (Who has access): Siapa saja (Anyone)
-// 5. Klik Terapkan, izinkan akses Drive & Sheets, lalu salin URL Web App (.../exec).
+// Mendukung 2 mode penyimpanan folder otomatis:
+// 1. Jika `drive_folder_id` dikirim dari assets/js/drive-config.js (valid & bukan
+//    placeholder "ISI_FOLDER_ID_..."), file disimpan langsung ke Folder ID itu.
+// 2. Jika Folder ID belum diisi, script otomatis membuat struktur berjenjang:
+//    Tugas TIK - SMAIT Pesantren Nururrahman -> <Kelas> -> <Bab> -> <Tugas>.
+//
+// Cara deploy:
+// 1. Buat Google Sheet baru -> menu Ekstensi -> Apps Script.
+// 2. Tempel seluruh isi file ini ke Code.gs lalu Simpan.
+// 3. Klik Terapkan -> Deployment baru -> Aplikasi web:
+//    - Jalankan sebagai: Saya (Me)
+//    - Yang memiliki akses: Siapa saja (Anyone)
+// 4. Salin URL Web App (.../exec) ke `googleScriptUrl` di assets/js/drive-config.js.
 // ============================================================================
 
 const SHEET_NAME = "Rekap Tugas";
 const ROOT_DRIVE_FOLDER = "Tugas TIK - SMAIT Pesantren Nururrahman";
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB
+const ALLOWED_EXTENSIONS = [
+  "pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx",
+  "zip", "py", "html", "jpg", "jpeg", "png"
+];
 
 function getOrCreateSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -28,31 +36,51 @@ function getOrCreateSheet() {
       "ID",
       "Waktu Unggah",
       "Nama Siswa",
-      "NIS",
       "Jenjang",
       "Kelas",
+      "Kategori / Bab",
       "Judul Tugas",
       "Catatan",
       "Nama File Asli",
       "Ekstensi",
       "Ukuran (Byte)",
+      "Drive Folder ID",
       "Drive File ID",
       "Link Google Drive"
     ]);
-    sheet.getRange(1, 1, 1, 13).setFontWeight("bold");
+    sheet.getRange(1, 1, 1, 14).setFontWeight("bold");
   }
   return sheet;
 }
 
-function getOrCreateClassFolder(kelas) {
+function sanitizeFolderPart(text, fallback) {
+  const cleaned = String(text || "").replace(/[\\/:*?"<>|]/g, "-").trim();
+  return cleaned || fallback;
+}
+
+function getOrCreateChildFolder(parentFolder, childName) {
+  const iter = parentFolder.getFoldersByName(childName);
+  return iter.hasNext() ? iter.next() : parentFolder.createFolder(childName);
+}
+
+function resolveTargetFolder(driveFolderId, kelas, babFolderName, judulTugas) {
+  const trimmedId = String(driveFolderId || "").trim();
+  if (trimmedId && trimmedId.indexOf("ISI_FOLDER_ID") !== 0) {
+    try {
+      return DriveApp.getFolderById(trimmedId);
+    } catch (_) {
+      // Lanjut ke fallback hierarki otomatis jika Folder ID tidak ditemukan/tidak dapat diakses
+    }
+  }
+
   const rootIter = DriveApp.getFoldersByName(ROOT_DRIVE_FOLDER);
   const rootFolder = rootIter.hasNext()
     ? rootIter.next()
     : DriveApp.createFolder(ROOT_DRIVE_FOLDER);
 
-  const safeKelas = String(kelas || "Umum").replace(/[\\/:*?"<>|]/g, "-").trim() || "Umum";
-  const subIter = rootFolder.getFoldersByName(safeKelas);
-  return subIter.hasNext() ? subIter.next() : rootFolder.createFolder(safeKelas);
+  const classFolder = getOrCreateChildFolder(rootFolder, sanitizeFolderPart(kelas, "Umum"));
+  const babFolder = getOrCreateChildFolder(classFolder, sanitizeFolderPart(babFolderName, "Umum"));
+  return getOrCreateChildFolder(babFolder, sanitizeFolderPart(judulTugas, "Tugas"));
 }
 
 function jsonOutput(payload) {
@@ -70,19 +98,31 @@ function doPost(e) {
 
     const data = JSON.parse(raw);
     const namaSiswa = String(data.nama_siswa || "").trim();
-    const nis = String(data.nis || "").trim();
     const jenjang = String(data.jenjang || "Kelas XI").trim();
     const kelas = String(data.kelas || "").trim();
+    const bab = String(data.bab || "").trim();
+    const babFolderName = String(data.drive_folder_name || bab || "Umum").trim();
     const judulTugas = String(data.judul_tugas || "").trim();
     const catatan = String(data.catatan || "").trim();
+    const driveFolderId = String(data.drive_folder_id || "").trim();
     const fileName = String(data.file_name || "tugas").trim();
     const mimeType = String(data.mime_type || "application/octet-stream").trim();
     const base64Data = String(data.file_base64 || "");
 
-    if (!namaSiswa || !kelas || !judulTugas || !base64Data) {
+    if (!namaSiswa || !kelas || !bab || !judulTugas || !base64Data) {
       return jsonOutput({
         ok: false,
-        message: "Nama siswa, kelas, judul tugas, dan file wajib diisi."
+        message: "Nama lengkap, kelas, kategori/bab, judul tugas, dan file wajib diisi."
+      });
+    }
+
+    const ext = fileName.indexOf(".") !== -1
+      ? fileName.split(".").pop().toLowerCase()
+      : "";
+    if (ALLOWED_EXTENSIONS.indexOf(ext) === -1) {
+      return jsonOutput({
+        ok: false,
+        message: "Format file tidak didukung. Gunakan PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, JPG, atau PNG."
       });
     }
 
@@ -90,21 +130,19 @@ function doPost(e) {
     if (bytes.length <= 0 || bytes.length > MAX_UPLOAD_BYTES) {
       return jsonOutput({
         ok: false,
-        message: "Ukuran file maksimal 10 MB untuk penyimpanan Google Drive."
+        message: "Ukuran file maksimal 15 MB untuk upload ke Google Drive."
       });
     }
 
-    const ext = fileName.indexOf(".") !== -1
-      ? fileName.split(".").pop().toLowerCase()
-      : "file";
     const safeName = namaSiswa.replace(/[^a-zA-Z0-9_-]+/g, "_");
     const safeClass = kelas.replace(/[^a-zA-Z0-9_-]+/g, "_");
     const stamp = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyyMMdd_HHmmss");
     const storedFileName = stamp + "_" + safeClass + "_" + safeName + "_" + fileName;
 
-    const folder = getOrCreateClassFolder(kelas);
+    const targetFolder = resolveTargetFolder(driveFolderId, kelas, babFolderName, judulTugas);
+    const resolvedFolderId = targetFolder.getId();
     const blob = Utilities.newBlob(bytes, mimeType, storedFileName);
-    const driveFile = folder.createFile(blob);
+    const driveFile = targetFolder.createFile(blob);
     const driveFileId = driveFile.getId();
     const driveUrl = driveFile.getUrl();
 
@@ -116,14 +154,15 @@ function doPost(e) {
       id,
       uploadedAt,
       namaSiswa,
-      nis,
       jenjang,
       kelas,
+      bab,
       judulTugas,
       catatan,
       fileName,
       ext,
       bytes.length,
+      resolvedFolderId,
       driveFileId,
       driveUrl
     ]);
@@ -134,14 +173,15 @@ function doPost(e) {
         id: id,
         uploaded_at: uploadedAt,
         nama_siswa: namaSiswa,
-        nis: nis,
         jenjang: jenjang,
         kelas: kelas,
+        bab: bab,
         judul_tugas: judulTugas,
         catatan: catatan,
         original_filename: fileName,
         file_ext: ext,
         file_size: bytes.length,
+        drive_folder_id: resolvedFolderId,
         drive_file_id: driveFileId,
         drive_url: driveUrl
       }
@@ -169,21 +209,28 @@ function doGet(e) {
         id: String(row[0] || ""),
         uploaded_at: String(row[1] || ""),
         nama_siswa: String(row[2] || ""),
-        nis: String(row[3] || ""),
-        jenjang: String(row[4] || ""),
-        kelas: String(row[5] || ""),
+        jenjang: String(row[3] || ""),
+        kelas: String(row[4] || ""),
+        bab: String(row[5] || ""),
         judul_tugas: String(row[6] || ""),
         catatan: String(row[7] || ""),
         original_filename: String(row[8] || ""),
         file_ext: String(row[9] || "file"),
         file_size: Number(row[10] || 0),
-        drive_file_id: String(row[11] || ""),
-        drive_url: String(row[12] || "")
+        drive_folder_id: String(row[11] || ""),
+        drive_file_id: String(row[12] || ""),
+        drive_url: String(row[13] || "")
       };
 
       const matchKelas = !kelasParam || kelasParam.toLowerCase() === "all" ||
         item.kelas.toLowerCase() === kelasParam.toLowerCase();
-      const haystack = (item.nama_siswa + " " + item.kelas + " " + item.judul_tugas + " " + item.original_filename).toLowerCase();
+      const haystack = (
+        item.nama_siswa + " " +
+        item.kelas + " " +
+        item.bab + " " +
+        item.judul_tugas + " " +
+        item.original_filename
+      ).toLowerCase();
       const matchQuery = !queryParam || haystack.indexOf(queryParam) !== -1;
 
       if (matchKelas && matchQuery) {

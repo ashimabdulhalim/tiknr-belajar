@@ -1,249 +1,31 @@
-// Ruang Kelas Digital — Portal Pembelajaran & Upload Tugas Siswa
+// Ruang Kelas Digital — Portal Pengumpulan & Rekap Tugas Siswa (Kelas X, XI, XII)
 (function () {
   const WA_NUMBER = "6282210497542";
-  // Tempel URL Web App Google Apps Script (.../exec) di bawah ini agar upload tugas tersimpan ke Google Drive & Google Sheets
-  const GOOGLE_SCRIPT_URL = "";
-  const MAX_GDRIVE_BYTES = 10 * 1024 * 1024; // 10 MB
-
-  const MATERI_BY_GRADE = {
-    "Kelas XI": [
-      {
-        id: "xi-bab-1",
-        kode: "BAB 01 • BERPIKIR KOMPUTASIONAL",
-        judul: "Strategi Algoritmik & Pemecahan Masalah",
-        durasi: "35 menit baca + latihan",
-        ringkas: "Mempelajari dekomposisi, pengenalan pola, abstraksi, dan algoritma greedy untuk masalah sehari-hari.",
-        poin: [
-          "Menyederhanakan persoalan kompleks menjadi sub-masalah kecil",
-          "Membuat flowchart keputusan dan perulangan",
-          "Studi kasus penjadwalan kegiatan kelas & rute tercepat"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Tujuan Pembelajaran</h4>
-            <p>Siswa mampu merancang langkah penyelesaian masalah secara sistematis menggunakan dekomposisi, pola, abstraksi, dan representasi algoritma.</p>
-          </div>
-          <div class="lesson-block">
-            <h4>Ringkasan Materi Inti</h4>
-            <p><strong>1. Dekomposisi:</strong> Memecah masalah besar (misalnya menyelenggarakan acara pentas seni kelas XI) menjadi bagian kecil: panitia, anggaran, rundown, dan dokumentasi.</p>
-            <p><strong>2. Pengenalan Pola:</strong> Mencari kesamaan antar masalah agar solusi dapat dipakai ulang.</p>
-            <p><strong>3. Algoritma Greedy:</strong> Memilih opsi terbaik pada setiap langkah (contoh: memilih pecahan uang kembalian paling sedikit).</p>
-          </div>
-          <div class="lesson-block">
-            <h4>Contoh Pseudocode</h4>
-            <pre class="mono" style="background:#080f24;color:#e2e8f0;padding:0.9rem;border-radius:10px;overflow-x:auto;">MULAI
-  INPUT nilai_tugas, nilai_ujian
-  rata_rata &lt;- (nilai_tugas * 0.4) + (nilai_ujian * 0.6)
-  JIKA rata_rata &gt;= 75 MAKA
-    TAMPILKAN "Tuntas"
-  SELAIN ITU
-    TAMPILKAN "Perlu Pendampingan"
-SELESAI</pre>
-          </div>
-          <div class="lesson-block">
-            <h4>Tugas Latihan (Upload di Tab Upload Tugas)</h4>
-            <p>Buatlah flowchart atau pseudocode sederhana untuk menghitung total belanja kantin siswa dengan diskon 10% jika belanja di atas Rp 50.000, lalu simpan sebagai PDF/DOCX/gambar dan unggah.</p>
-          </div>
-        `
-      },
-      {
-        id: "xi-bab-2",
-        kode: "BAB 02 • PEMROGRAMAN PYTHON",
-        judul: "Percabangan, Perulangan & Fungsi Dasar",
-        durasi: "45 menit praktik",
-        ringkas: "Menulis program Python terstruktur menggunakan kondisi if-elif-else, loop for/while, serta fungsi modular.",
-        poin: [
-          "Struktur sintaks if, elif, dan else yang bersih",
-          "Mengolah daftar nilai siswa dengan perulangan for",
-          "Membuat fungsi hitung_rata_rata() yang rapi"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Tujuan Pembelajaran</h4>
-            <p>Siswa mampu menerjemahkan logika algoritma ke dalam bahasa pemrograman Python dan menjalankan program tanpa galat sintaks.</p>
-          </div>
-          <div class="lesson-block">
-            <h4>Contoh Kode Python Kelas XI</h4>
-            <pre class="mono" style="background:#080f24;color:#e2e8f0;padding:0.9rem;border-radius:10px;overflow-x:auto;">def status_kelulusan(nilai):
-    if nilai >= 85:
-        return "Sangat Baik (A)"
-    elif nilai >= 75:
-        return "Baik / Tuntas (B)"
-    else:
-        return "Remedial (C)"
-
-daftar_nilai = [88, 76, 92, 70]
-for i, n in enumerate(daftar_nilai, start=1):
-    print(f"Siswa ke-{i}: {n} -> {status_kelulusan(n)}")</pre>
-          </div>
-          <div class="lesson-block">
-            <h4>Latihan Praktik</h4>
-            <p>Modifikasi program di atas agar membaca input nama dan 3 nilai ulangan harian, menghitung rata-ratanya, lalu menyimpan file <code>.py</code> atau tangkapan layar hasilnya untuk diunggah.</p>
-          </div>
-        `
-      },
-      {
-        id: "xi-bab-3",
-        kode: "BAB 03 • ANALISIS DATA",
-        judul: "Pengolahan Data & Grafik Spreadsheet",
-        durasi: "40 menit praktik",
-        ringkas: "Mengolah data survei kelas memakai rumus IF, COUNTIF, VLOOKUP/XLOOKUP, Pivot Table, dan grafik informatif.",
-        poin: [
-          "Validasi data dan pembersihan tabel",
-          "Rumus agregasi bersyarat (SUMIF & COUNTIF)",
-          "Menyajikan grafik batang dan garis untuk laporan"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Rumus Penting yang Wajib Dikuasai</h4>
-            <ul class="check-list">
-              <li><code>=AVERAGE(B2:B35)</code> — Menghitung rata-rata nilai satu kelas</li>
-              <li><code>=COUNTIF(C2:C35, "&gt;=75")</code> — Menghitung jumlah siswa tuntas</li>
-              <li><code>=IF(B2&gt;=75, "Tuntas", "Belum Tuntas")</code> — Menentukan status otomatis</li>
-              <li><code>=VLOOKUP(A2, TabelReferensi!A:C, 3, FALSE)</code> — Mengambil data dari tabel lain</li>
-            </ul>
-          </div>
-          <div class="lesson-block">
-            <h4>Proyek Mini Kelas XI</h4>
-            <p>Buatlah rekap data kehadiran atau nilai 10 siswa di Excel / Google Sheets beserta 1 grafik ringkasan, lalu simpan sebagai file <code>.xlsx</code> atau <code>.pdf</code> dan unggah di halaman Upload Tugas.</p>
-          </div>
-        `
-      },
-      {
-        id: "xi-bab-4",
-        kode: "BAB 04 • DESAIN WEB",
-        judul: "Membangun Halaman Web dengan HTML & CSS",
-        durasi: "50 menit praktik",
-        ringkas: "Merancang halaman profil kelas atau portofolio pribadi yang rapi di HP maupun laptop dengan Flexbox & Grid.",
-        poin: [
-          "Tag semantik HTML5 (header, main, section, footer)",
-          "Menata kartu & grid responsif dengan CSS",
-          "Menambahkan tautan, gambar, dan tombol interaktif"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Kerangka Dasar Halaman Web</h4>
-            <pre class="mono" style="background:#080f24;color:#e2e8f0;padding:0.9rem;border-radius:10px;overflow-x:auto;">&lt;!DOCTYPE html&gt;
-&lt;html lang="id"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;Profil Kelas XI&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;&lt;h1&gt;Selamat Datang di Web Kelas Kami&lt;/h1&gt;&lt;/header&gt;
-  &lt;main&gt;&lt;p&gt;Ini adalah proyek praktik HTML pertama kami.&lt;/p&gt;&lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</pre>
-          </div>
-          <div class="lesson-block">
-            <h4>Pengumpulan Proyek</h4>
-            <p>Kumpulkan file <code>index.html</code> (atau folder proyek dalam format <code>.zip</code>) melalui form Upload File Tugas.</p>
-          </div>
-        `
-      },
-      {
-        id: "xi-bab-5",
-        kode: "BAB 05 • JARINGAN & KEAMANAN",
-        judul: "Jaringan Internet, HTTP/HTTPS & Keamanan Akun",
-        durasi: "30 menit baca",
-        ringkas: "Memahami alur permintaan web, perbedaan HTTP dan HTTPS, serta perlindungan dari phishing.",
-        poin: [
-          "Peran IP Address, DNS, Router, dan Server",
-          "Mengapa enkripsi HTTPS penting saat mengirim tugas/login",
-          "Praktik membuat kata sandi kuat & mengaktifkan 2FA"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Cara Kerja Saat Kamu Membuka Website</h4>
-            <p>1. Browser menanyakan alamat IP domain ke server <strong>DNS</strong>.</p>
-            <p>2. Browser mengirim permintaan melalui protokol <strong>HTTPS</strong> yang terenkripsi.</p>
-            <p>3. Server mengirimkan kode HTML, CSS, dan gambar untuk ditampilkan di layar HP/laptop kamu.</p>
-          </div>
-          <div class="lesson-block">
-            <h4>Checklist Keamanan Siswa</h4>
-            <ul class="check-list">
-              <li>Selalu cek alamat domain sebelum memasukkan kata sandi</li>
-              <li>Gunakan kombinasi huruf besar, kecil, angka, dan simbol minimal 12 karakter</li>
-              <li>Jangan membagikan kode OTP kepada siapa pun</li>
-            </ul>
-          </div>
-        `
-      },
-      {
-        id: "xi-bab-6",
-        kode: "BAB 06 • LITERASI AI",
-        judul: "Dampak Sosial Informatika & Etika AI",
-        durasi: "30 menit baca",
-        ringkas: "Memanfaatkan kecerdasan buatan secara kritis, jujur secara akademik, dan menjaga etika jejak digital.",
-        poin: [
-          "Membedakan bantuan belajar AI vs plagiarisme",
-          "Memverifikasi fakta dan mengenali informasi keliru",
-          "Menjaga hak cipta dan privasi di media sosial"
-        ],
-        kontenHtml: `
-          <div class="lesson-block">
-            <h4>Prinsip Bijak Menggunakan AI di Sekolah</h4>
-            <ul class="check-list">
-              <li>Gunakan AI untuk meminta penjelasan konsep langkah demi langkah</li>
-              <li>Selalu pahami dan tulis ulang dengan pemahaman sendiri</li>
-              <li>Cek ulang kebenaran data dan cantumkan sumber referensi yang sah</li>
-            </ul>
-          </div>
-        `
-      }
-    ],
-    "Kelas X": [
-      {
-        id: "x-bab-1",
-        kode: "KELAS X • BAB 01",
-        judul: "Pengantar Informatika & Sistem Komputer",
-        durasi: "30 menit",
-        ringkas: "Mengenal perangkat keras, sistem operasi, perangkat lunak aplikasi, dan sistem bilangan biner.",
-        poin: ["Hardware, Software & Brainware", "Konversi biner & desimal dasar", "Manajemen file yang rapi"],
-        kontenHtml: `<div class="lesson-block"><h4>Materi Kelas X</h4><p>Pelajari cara kerja CPU, RAM, penyimpanan, dan konversi bilangan biner (0 dan 1) yang menjadi dasar semua pemrosesan digital.</p></div>`
-      },
-      {
-        id: "x-bab-2",
-        kode: "KELAS X • BAB 02",
-        judul: "Algoritma Visual & Pengolah Dokumen",
-        durasi: "40 menit",
-        ringkas: "Menyusun dokumen ilmiah rapi (daftar isi otomatis) dan logika algoritma pemula.",
-        poin: ["Heading & daftar isi otomatis", "Flowchart berurutan & percabangan", "Kolaborasi dokumen cloud"],
-        kontenHtml: `<div class="lesson-block"><h4>Praktik Kelas X</h4><p>Gunakan Heading 1 dan Heading 2 pada pengolah kata untuk menghasilkan daftar isi otomatis dalam 2 klik.</p></div>`
-      }
-    ],
-    "Kelas XII": [
-      {
-        id: "xii-bab-1",
-        kode: "KELAS XII • BAB 01",
-        judul: "Basis Data & Aplikasi Web Dinamis",
-        durasi: "45 menit",
-        ringkas: "Merancang tabel relasional, query SQL dasar, serta alur kirim data dari form web ke server.",
-        poin: ["Primary key & relasi antar tabel", "Perintah SELECT, INSERT, UPDATE", "Studi kasus sistem pengumpulan tugas"],
-        kontenHtml: `<div class="lesson-block"><h4>Materi Kelas XII</h4><p>Memahami bagaimana formulir web mengirimkan data siswa beserta berkas ke server dan menyimpannya secara terstruktur.</p></div>`
-      },
-      {
-        id: "xii-bab-2",
-        kode: "KELAS XII • BAB 02",
-        judul: "Persiapan Portofolio Digital & Literasi Lanjut",
-        durasi: "40 menit",
-        ringkas: "Menyusun karya proyek TIK terbaik sebagai portofolio menuju perguruan tinggi atau dunia kerja.",
-        poin: ["Dokumentasi proyek perangkat lunak", "Presentasi karya digital yang meyakinkan", "Keamanan data & privasi lanjutan"],
-        kontenHtml: `<div class="lesson-block"><h4>Proyek Akhir Kelas XII</h4><p>Kemas proyek web, analisis data, atau program Python terbaikmu menjadi portofolio digital yang siap dipresentasikan.</p></div>`
-      }
-    ]
+  const DEFAULT_CONFIG = {
+    googleScriptUrl: "",
+    maxFileBytes: 15 * 1024 * 1024,
+    allowedExtensions: ["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "zip", "py", "html", "jpg", "jpeg", "png"],
+    grades: {
+      "Kelas X": ["X1", "X2", "X3", "X4", "X5"],
+      "Kelas XI": ["XI IPA 1", "XI IPA 2", "XI IPS 1", "XI IPS 2"],
+      "Kelas XII": ["XII IPA 1", "XII IPA 2", "XII IPS 1", "XII IPS 2"]
+    },
+    catalog: {}
   };
 
-  const CLASSES_BY_GRADE = {
-    "Kelas X": ["X1", "X2", "X3", "X4", "X5"],
-    "Kelas XI": ["XI IPA 1", "XI IPA 2", "XI IPS 1", "XI IPS 2"],
-    "Kelas XII": ["XII IPA 1", "XII IPA 2", "XII IPS 1", "XII IPS 2"]
-  };
+  const DRIVE_CONFIG = Object.assign({}, DEFAULT_CONFIG, window.RKD_DRIVE_CONFIG || {});
+  const CLASSES_BY_GRADE = DRIVE_CONFIG.grades;
+  const CATALOG_BY_GRADE = DRIVE_CONFIG.catalog || {};
+  const GOOGLE_SCRIPT_URL = String(DRIVE_CONFIG.googleScriptUrl || "").trim();
+  const MAX_FILE_BYTES = Number(DRIVE_CONFIG.maxFileBytes) || 15 * 1024 * 1024;
+  const ALLOWED_EXTENSIONS = Array.isArray(DRIVE_CONFIG.allowedExtensions)
+    ? DRIVE_CONFIG.allowedExtensions.map(function (e) { return String(e).toLowerCase(); })
+    : DEFAULT_CONFIG.allowedExtensions;
 
   const LOCAL_STORAGE_KEY = "rkd_static_submissions_v1";
 
   function hasGoogleBackend() {
-    return Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://"));
+    return Boolean(GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://"));
   }
 
   function isStaticHosting() {
@@ -253,6 +35,21 @@ for i, n in enumerate(daftar_nilai, start=1):
       location.hostname === "www.tiknururrahman.my.id" ||
       location.protocol === "file:"
     );
+  }
+
+  function findGradeForClass(className) {
+    const target = String(className || "").trim().toLowerCase();
+    const gradeNames = Object.keys(CLASSES_BY_GRADE);
+    for (let i = 0; i < gradeNames.length; i++) {
+      const grade = gradeNames[i];
+      const list = CLASSES_BY_GRADE[grade] || [];
+      for (let j = 0; j < list.length; j++) {
+        if (list[j].toLowerCase() === target) {
+          return { grade: grade, exactClass: list[j] };
+        }
+      }
+    }
+    return null;
   }
 
   function fileToBase64(file) {
@@ -289,7 +86,10 @@ for i, n in enumerate(daftar_nilai, start=1):
   function formatNow() {
     const d = new Date();
     const pad = function (n) { return String(n).padStart(2, "0"); };
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+    return (
+      d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds())
+    );
   }
 
   function escapeHtml(str) {
@@ -307,40 +107,50 @@ for i, n in enumerate(daftar_nilai, start=1):
     return (n / (1024 * 1024)).toFixed(2) + " MB";
   }
 
-  // Jalankan hanya pada halaman yang memiliki root portal
+  function validatePickedFile(file) {
+    if (!file) return "Silakan pilih file tugas Anda terlebih dahulu.";
+    if (file.size <= 0 || file.size > MAX_FILE_BYTES) {
+      return "Ukuran file harus antara 1 byte hingga maksimal 15 MB.";
+    }
+    const parts = String(file.name || "").split(".");
+    const ext = parts.length > 1 ? parts.pop().toLowerCase() : "";
+    if (!ALLOWED_EXTENSIONS.includes(ext)) {
+      return "Format file ." + (ext || "?") + " tidak didukung. Gunakan PDF, DOCX, PPTX, XLSX, ZIP, PY, HTML, atau gambar JPG/PNG.";
+    }
+    return "";
+  }
+
+  function renderTaskTitleCell(row) {
+    const babBadge = row.bab
+      ? "<span class='card-badge' style='margin:0 0 0.3rem 0;display:inline-block;'>" + escapeHtml(row.bab) + "</span><br>"
+      : "";
+    const note = row.catatan
+      ? "<div style='font-size:0.8rem;color:var(--text-muted);'>Catatan: " + escapeHtml(row.catatan) + "</div>"
+      : "";
+    return babBadge + escapeHtml(row.judul_tugas) + note;
+  }
+
+  // =========================================================================
+  // Portal Siswa (/tik-kelas-xi.html)
+  // =========================================================================
   const portalRoot = document.querySelector("[data-portal-root]");
   if (portalRoot) {
     const params = new URLSearchParams(window.location.search);
-    let activeClass = params.get("kelas") || "XI IPS 2";
-    let activeGrade = activeClass.startsWith("XII")
-      ? "Kelas XII"
-      : activeClass.startsWith("XI")
-      ? "Kelas XI"
-      : activeClass.startsWith("X")
-      ? "Kelas X"
-      : "Kelas XI";
+    const matchedQuery = findGradeForClass(params.get("kelas"));
+    let activeClass = matchedQuery ? matchedQuery.exactClass : "XI IPS 2";
+    let activeGrade = matchedQuery ? matchedQuery.grade : "Kelas XI";
 
     const gradeSelect = document.querySelector("[data-grade-select]");
     const classPillsBox = document.querySelector("[data-class-pills]");
     const activeClassLabels = document.querySelectorAll("[data-active-class]");
     const activeGradeLabels = document.querySelectorAll("[data-active-grade]");
-    const materiGrid = document.querySelector("[data-portal-materi-grid]");
-    const materiCountEl = document.querySelector("[data-materi-count]");
     const submissionCountEl = document.querySelector("[data-submission-count]");
     const submissionTableBody = document.querySelector("[data-submissions-body]");
     const formKelasSelect = document.querySelector("[data-form-kelas]");
+    const formBabSelect = document.querySelector("[data-form-bab]");
+    const formTaskSelect = document.querySelector("[data-form-task]");
     const formJenjangInput = document.querySelector("[data-form-jenjang]");
-
-    // Modal Reader elements
-    const readerModal = document.querySelector("[data-reader-modal]");
-    const readerTitle = document.querySelector("[data-reader-title]");
-    const readerKode = document.querySelector("[data-reader-kode]");
-    const readerBody = document.querySelector("[data-reader-body]");
-    const readerWa = document.querySelector("[data-reader-wa]");
-    const readerDownload = document.querySelector("[data-reader-download]");
-    const readerClose = document.querySelector("[data-reader-close]");
-
-    let currentOpenedMateri = null;
+    const driveTargetHint = document.querySelector("[data-drive-target]");
 
     function syncUrl() {
       const url = new URL(window.location.href);
@@ -348,9 +158,108 @@ for i, n in enumerate(daftar_nilai, start=1):
       window.history.replaceState({}, "", url.toString());
     }
 
+    function getCurrentBabs() {
+      return CATALOG_BY_GRADE[activeGrade] || [];
+    }
+
+    function getSelectedBabObj() {
+      if (!formBabSelect) return null;
+      const val = formBabSelect.value;
+      return getCurrentBabs().find(function (b) { return b.label === val; }) || null;
+    }
+
+    function getSelectedTaskObj() {
+      const babObj = getSelectedBabObj();
+      if (!babObj || !formTaskSelect) return null;
+      const val = formTaskSelect.value;
+      return (babObj.tasks || []).find(function (t) { return t.label === val; }) || null;
+    }
+
+    function resolveFolderId(taskObj, kelasName) {
+      if (!taskObj) return "";
+      if (taskObj.folderIds && taskObj.folderIds[kelasName]) {
+        return String(taskObj.folderIds[kelasName]).trim();
+      }
+      return String(taskObj.folderId || "").trim();
+    }
+
+    function updateDriveTargetHint() {
+      if (!driveTargetHint) return;
+      const babObj = getSelectedBabObj();
+      const taskObj = getSelectedTaskObj();
+      if (!babObj || !taskObj) {
+        driveTargetHint.innerHTML =
+          "Tujuan Google Drive akan otomatis mengikuti <strong>" + escapeHtml(activeClass) + "</strong>, Bab, dan Tugas yang Anda pilih.";
+        return;
+      }
+      const folderId = resolveFolderId(taskObj, activeClass);
+      const isMapped = Boolean(folderId && !folderId.startsWith("ISI_FOLDER_ID"));
+      const folderPath =
+        "<strong>" + escapeHtml(activeClass) + "</strong> / " +
+        "<strong>" + escapeHtml(babObj.driveFolderName || babObj.label) + "</strong> / " +
+        "<strong>" + escapeHtml(taskObj.label) + "</strong>";
+      driveTargetHint.innerHTML = isMapped
+        ? "Folder Drive tujuan: " + folderPath + " <span style='color:#166534;font-weight:700;'>(Folder ID terhubung)</span>"
+        : "Folder Drive tujuan: " + folderPath;
+    }
+
+    function syncTaskOptions(preferredTask) {
+      if (!formTaskSelect) return;
+      const babObj = getSelectedBabObj();
+      const tasks = babObj ? (babObj.tasks || []) : [];
+      if (!tasks.length) {
+        formTaskSelect.innerHTML = '<option value="">-- Pilih Kategori / Bab terlebih dahulu --</option>';
+        updateDriveTargetHint();
+        return;
+      }
+      formTaskSelect.innerHTML =
+        '<option value="">-- Pilih Tugas --</option>' +
+        tasks.map(function (t) {
+          const selected = t.label === preferredTask ? " selected" : "";
+          return '<option value="' + escapeHtml(t.label) + '"' + selected + ">" + escapeHtml(t.label) + "</option>";
+        }).join("");
+      updateDriveTargetHint();
+    }
+
+    function syncBabOptions(preferredBab, preferredTask) {
+      if (!formBabSelect) return;
+      const babs = getCurrentBabs();
+      if (!babs.length) {
+        formBabSelect.innerHTML = '<option value="">-- Belum ada bab untuk jenjang ini --</option>';
+        syncTaskOptions();
+        return;
+      }
+      const hasPreferred = babs.some(function (b) { return b.label === preferredBab; });
+      const chosenBab = hasPreferred ? preferredBab : babs[0].label;
+
+      formBabSelect.innerHTML =
+        '<option value="">-- Pilih Kategori / Bab --</option>' +
+        babs.map(function (b) {
+          const selected = b.label === chosenBab ? " selected" : "";
+          return '<option value="' + escapeHtml(b.label) + '"' + selected + ">" + escapeHtml(b.label) + "</option>";
+        }).join("");
+
+      syncTaskOptions(preferredTask);
+    }
+
+    function syncFormKelasOptions() {
+      if (!formKelasSelect) return;
+      const gradeNames = Object.keys(CLASSES_BY_GRADE);
+      formKelasSelect.innerHTML = gradeNames.map(function (grade) {
+        const list = CLASSES_BY_GRADE[grade] || [];
+        const opts = list.map(function (cls) {
+          const selected = cls === activeClass ? " selected" : "";
+          return '<option value="' + escapeHtml(cls) + '"' + selected + ">" + escapeHtml(cls) + "</option>";
+        }).join("");
+        return '<optgroup label="' + escapeHtml(grade) + '">' + opts + "</optgroup>";
+      }).join("");
+
+      if (formJenjangInput) formJenjangInput.value = activeGrade;
+    }
+
     function renderClassPills() {
       if (!classPillsBox) return;
-      const list = CLASSES_BY_GRADE[activeGrade] || CLASSES_BY_GRADE["Kelas XI"];
+      const list = CLASSES_BY_GRADE[activeGrade] || CLASSES_BY_GRADE["Kelas XI"] || [];
       if (!list.includes(activeClass)) {
         activeClass = activeGrade === "Kelas XI" ? "XI IPS 2" : (list[0] || "XI IPS 2");
       }
@@ -363,99 +272,7 @@ for i, n in enumerate(daftar_nilai, start=1):
         btn.addEventListener("click", function () {
           activeClass = btn.getAttribute("data-pick-class") || "XI IPS 2";
           syncUrl();
-          renderAll();
-        });
-      });
-    }
-
-    function downloadStudySheet(item) {
-      const docHtml = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${escapeHtml(item.judul)} - Ruang Kelas Digital</title>
-<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:780px;margin:2rem auto;padding:0 1.25rem;line-height:1.65;color:#141c31;}
-h1{color:#0d1734;border-bottom:3px solid #d4942a;padding-bottom:0.5rem;} .meta{color:#68738d;font-size:0.9rem;margin-bottom:1.5rem;}
-.lesson-block{background:#faf8f4;border:1px solid #e5e0d5;border-radius:10px;padding:1rem 1.2rem;margin:1rem 0;}</style>
-</head><body>
-<div class="meta">Ruang Kelas Digital • ${escapeHtml(activeGrade)} (${escapeHtml(activeClass)}) • ${escapeHtml(item.kode)}</div>
-<h1>${escapeHtml(item.judul)}</h1>
-<p>${escapeHtml(item.ringkas)}</p>
-${item.kontenHtml}
-<hr><p style="font-size:0.85rem;color:#68738d;">Butuh bimbingan materi ini? Hubungi guru via WhatsApp: 0822-1049-7542</p>
-</body></html>`;
-      const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "Materi_" + item.id + "_" + activeClass.replace(/\s+/g, "-") + ".html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(a.href);
-    }
-
-    function openMateriReader(item) {
-      if (!readerModal) return;
-      currentOpenedMateri = item;
-      if (readerKode) readerKode.textContent = item.kode + " • " + activeClass;
-      if (readerTitle) readerTitle.textContent = item.judul;
-      if (readerBody) readerBody.innerHTML = item.kontenHtml;
-      if (readerWa) {
-        const msg = "Halo Guru Ruang Kelas Digital, saya siswa kelas " + activeClass + " ingin bertanya tentang materi: " + item.judul;
-        readerWa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
-      }
-      readerModal.classList.add("open");
-    }
-
-    if (readerDownload) {
-      readerDownload.addEventListener("click", function () {
-        if (currentOpenedMateri) downloadStudySheet(currentOpenedMateri);
-      });
-    }
-    if (readerClose && readerModal) {
-      readerClose.addEventListener("click", function () {
-        readerModal.classList.remove("open");
-      });
-      readerModal.addEventListener("click", function (e) {
-        if (e.target === readerModal) readerModal.classList.remove("open");
-      });
-    }
-
-    function renderMateri() {
-      if (!materiGrid) return;
-      const items = MATERI_BY_GRADE[activeGrade] || MATERI_BY_GRADE["Kelas XI"];
-      if (materiCountEl) materiCountEl.textContent = items.length + " Modul";
-
-      materiGrid.innerHTML = items.map(function (item) {
-        const pointsHtml = item.poin.map(function (p) {
-          return "<li>" + escapeHtml(p) + "</li>";
-        }).join("");
-        return (
-          '<article class="card">' +
-            '<div class="materi-meta">' +
-              '<span class="card-badge mono" style="margin:0;">' + escapeHtml(item.kode) + '</span>' +
-              '<span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">' + escapeHtml(item.durasi) + '</span>' +
-            '</div>' +
-            '<h3>' + escapeHtml(item.judul) + '</h3>' +
-            '<p>' + escapeHtml(item.ringkas) + '</p>' +
-            '<ul class="check-list">' + pointsHtml + '</ul>' +
-            '<div class="materi-actions">' +
-              '<button type="button" class="btn btn-navy btn-sm" data-read-materi="' + escapeHtml(item.id) + '">Baca Materi</button>' +
-              '<button type="button" class="btn btn-outline btn-sm" data-dl-materi="' + escapeHtml(item.id) + '">Unduh Modul</button>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
-
-      materiGrid.querySelectorAll("[data-read-materi]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const id = btn.getAttribute("data-read-materi");
-          const found = items.find(function (m) { return m.id === id; });
-          if (found) openMateriReader(found);
-        });
-      });
-
-      materiGrid.querySelectorAll("[data-dl-materi]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const id = btn.getAttribute("data-dl-materi");
-          const found = items.find(function (m) { return m.id === id; });
-          if (found) downloadStudySheet(found);
+          renderAll(false);
         });
       });
     }
@@ -468,7 +285,7 @@ ${item.kontenHtml}
 
       if (usingGoogle) {
         try {
-          const res = await fetch(GOOGLE_SCRIPT_URL.trim() + "?kelas=" + encodeURIComponent(activeClass));
+          const res = await fetch(GOOGLE_SCRIPT_URL + "?kelas=" + encodeURIComponent(activeClass));
           const data = await res.json();
           if (!res.ok || data.ok === false) {
             throw new Error(data.message || "Gagal memuat data Google Sheets.");
@@ -508,7 +325,7 @@ ${item.kontenHtml}
         submissionTableBody.innerHTML =
           '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">Belum ada file tugas terkumpul untuk kelas <strong>' +
           escapeHtml(activeClass) +
-          '</strong>. Silakan unggah tugas pertama melalui formulir Upload Tugas!</td></tr>';
+          "</strong>. Silakan unggah tugas pertama melalui formulir Upload Tugas!</td></tr>";
         return;
       }
 
@@ -523,8 +340,8 @@ ${item.kontenHtml}
 
         return (
           "<tr>" +
-            "<td><strong>" + escapeHtml(row.nama_siswa) + "</strong>" + (row.nis ? "<div style='font-size:0.78rem;color:var(--text-muted);'>NIS: " + escapeHtml(row.nis) + "</div>" : "") + "</td>" +
-            "<td>" + escapeHtml(row.judul_tugas) + "</td>" +
+            "<td><strong>" + escapeHtml(row.nama_siswa) + "</strong></td>" +
+            "<td>" + renderTaskTitleCell(row) + "</td>" +
             "<td><span class='badge-ext'>" + escapeHtml(row.file_ext) + "</span> " + escapeHtml(row.original_filename) + " <small style='color:var(--text-muted);'>(" + formatBytes(row.file_size) + ")</small></td>" +
             "<td>" + escapeHtml(row.uploaded_at) + "</td>" +
             "<td>" + dlAction + "</td>" +
@@ -533,27 +350,16 @@ ${item.kontenHtml}
       }).join("");
     }
 
-    function syncFormKelasOptions() {
-      if (!formKelasSelect) return;
-      const allClasses = [
-        ...CLASSES_BY_GRADE["Kelas X"],
-        ...CLASSES_BY_GRADE["Kelas XI"],
-        ...CLASSES_BY_GRADE["Kelas XII"]
-      ];
-      formKelasSelect.innerHTML = allClasses.map(function (c) {
-        const selected = c === activeClass ? " selected" : "";
-        return '<option value="' + escapeHtml(c) + '"' + selected + ">" + escapeHtml(c) + "</option>";
-      }).join("");
-      if (formJenjangInput) formJenjangInput.value = activeGrade;
-    }
+    function renderAll(preserveBabAndTask) {
+      const currentBab = preserveBabAndTask && formBabSelect ? formBabSelect.value : "";
+      const currentTask = preserveBabAndTask && formTaskSelect ? formTaskSelect.value : "";
 
-    function renderAll() {
       if (gradeSelect) gradeSelect.value = activeGrade;
       renderClassPills();
       activeClassLabels.forEach(function (el) { el.textContent = activeClass; });
       activeGradeLabels.forEach(function (el) { el.textContent = activeGrade; });
       syncFormKelasOptions();
-      renderMateri();
+      syncBabOptions(currentBab, currentTask);
       loadSubmissions();
     }
 
@@ -563,8 +369,31 @@ ${item.kontenHtml}
         const list = CLASSES_BY_GRADE[activeGrade] || [];
         activeClass = activeGrade === "Kelas XI" ? "XI IPS 2" : (list[0] || "XI IPS 2");
         syncUrl();
-        renderAll();
+        renderAll(false);
       });
+    }
+
+    if (formKelasSelect) {
+      formKelasSelect.addEventListener("change", function () {
+        const matched = findGradeForClass(formKelasSelect.value);
+        if (matched) {
+          const gradeChanged = matched.grade !== activeGrade;
+          activeGrade = matched.grade;
+          activeClass = matched.exactClass;
+          syncUrl();
+          renderAll(!gradeChanged);
+        }
+      });
+    }
+
+    if (formBabSelect) {
+      formBabSelect.addEventListener("change", function () {
+        syncTaskOptions();
+      });
+    }
+
+    if (formTaskSelect) {
+      formTaskSelect.addEventListener("change", updateDriveTargetHint);
     }
 
     // Tabs switching
@@ -585,10 +414,10 @@ ${item.kontenHtml}
       });
     });
 
-    if (window.location.hash === "#upload-tugas") {
-      activateTab("upload");
-    } else if (window.location.hash === "#daftar-tugas") {
+    if (window.location.hash === "#daftar-tugas") {
       activateTab("daftar");
+    } else {
+      activateTab("upload");
     }
 
     document.querySelectorAll("[data-jump-tab]").forEach(function (btn) {
@@ -600,7 +429,7 @@ ${item.kontenHtml}
       });
     });
 
-    // Drag & Drop File Upload + Real Fetch POST ke /api/upload.php
+    // Drag & Drop File Upload
     const uploadForm = document.querySelector("[data-upload-form]");
     const dropzone = document.querySelector("[data-dropzone]");
     const fileInput = document.querySelector("[data-file-input]");
@@ -614,6 +443,21 @@ ${item.kontenHtml}
         fileChip.style.display = "none";
         fileChip.textContent = "";
         return;
+      }
+      const errMsg = validatePickedFile(file);
+      if (errMsg) {
+        if (uploadStatus) {
+          uploadStatus.className = "upload-status error";
+          uploadStatus.textContent = errMsg;
+        }
+        fileInput.value = "";
+        fileChip.style.display = "none";
+        fileChip.textContent = "";
+        return;
+      }
+      if (uploadStatus && uploadStatus.classList.contains("error")) {
+        uploadStatus.className = "upload-status";
+        uploadStatus.textContent = "";
       }
       fileChip.style.display = "inline-flex";
       fileChip.textContent = "📎 " + file.name + " (" + formatBytes(file.size) + ")";
@@ -646,15 +490,36 @@ ${item.kontenHtml}
     if (uploadForm) {
       uploadForm.addEventListener("submit", async function (e) {
         e.preventDefault();
-        if (!fileInput || !fileInput.files || !fileInput.files.length) {
+        const pickedFile = fileInput && fileInput.files ? fileInput.files[0] : null;
+        const fileError = validatePickedFile(pickedFile);
+        if (fileError) {
           if (uploadStatus) {
             uploadStatus.className = "upload-status error";
-            uploadStatus.textContent = "Silakan pilih file tugas Anda terlebih dahulu.";
+            uploadStatus.textContent = fileError;
           }
           return;
         }
 
         const fd = new FormData(uploadForm);
+        const namaSiswa = String(fd.get("nama_siswa") || "").trim();
+        const selectedClass = String(fd.get("kelas") || activeClass).trim();
+        const selectedBab = String(fd.get("bab") || "").trim();
+        const selectedTask = String(fd.get("judul_tugas") || "").trim();
+        const catatan = String(fd.get("catatan") || "").trim();
+
+        if (!namaSiswa || !selectedClass || !selectedBab || !selectedTask) {
+          if (uploadStatus) {
+            uploadStatus.className = "upload-status error";
+            uploadStatus.textContent = "Lengkapi Nama Lengkap, Kelas, Kategori/Bab, dan Judul Tugas sebelum mengunggah.";
+          }
+          return;
+        }
+
+        const babObj = getSelectedBabObj();
+        const taskObj = getSelectedTaskObj();
+        const targetFolderId = resolveFolderId(taskObj, selectedClass);
+        const targetBabFolderName = babObj ? (babObj.driveFolderName || babObj.label) : selectedBab;
+
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = "Mengunggah file...";
@@ -666,23 +531,21 @@ ${item.kontenHtml}
           let staticMode = !usingGoogle && isStaticHosting();
 
           if (usingGoogle) {
-            const pickedFile = fileInput.files[0];
-            if (pickedFile.size > MAX_GDRIVE_BYTES) {
-              throw new Error("Ukuran file maksimal 10 MB untuk upload ke Google Drive.");
-            }
             const base64Data = await fileToBase64(pickedFile);
             const payload = {
-              nama_siswa: String(fd.get("nama_siswa") || ""),
-              nis: String(fd.get("nis") || ""),
-              jenjang: String(fd.get("jenjang") || "Kelas XI"),
-              kelas: String(fd.get("kelas") || activeClass),
-              judul_tugas: String(fd.get("judul_tugas") || ""),
-              catatan: String(fd.get("catatan") || ""),
+              nama_siswa: namaSiswa,
+              jenjang: activeGrade,
+              kelas: selectedClass,
+              bab: selectedBab,
+              drive_folder_name: targetBabFolderName,
+              drive_folder_id: targetFolderId,
+              judul_tugas: selectedTask,
+              catatan: catatan,
               file_name: pickedFile.name,
               mime_type: pickedFile.type || "application/octet-stream",
               file_base64: base64Data
             };
-            const res = await fetch(GOOGLE_SCRIPT_URL.trim(), {
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
               method: "POST",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify(payload)
@@ -707,7 +570,6 @@ ${item.kontenHtml}
           }
 
           if (staticMode) {
-            const pickedFile = fileInput.files[0];
             const ext = (pickedFile.name.split(".").pop() || "file").toLowerCase();
             let dataUrl = "";
             if (pickedFile.size <= 1.5 * 1024 * 1024) {
@@ -720,12 +582,12 @@ ${item.kontenHtml}
             }
             savedSubmission = {
               id: "local-" + Date.now(),
-              nama_siswa: String(fd.get("nama_siswa") || ""),
-              nis: String(fd.get("nis") || ""),
-              jenjang: String(fd.get("jenjang") || "Kelas XI"),
-              kelas: String(fd.get("kelas") || activeClass),
-              judul_tugas: String(fd.get("judul_tugas") || ""),
-              catatan: String(fd.get("catatan") || ""),
+              nama_siswa: namaSiswa,
+              jenjang: activeGrade,
+              kelas: selectedClass,
+              bab: selectedBab,
+              judul_tugas: selectedTask,
+              catatan: catatan,
               original_filename: pickedFile.name,
               file_size: pickedFile.size,
               file_ext: ext,
@@ -741,24 +603,25 @@ ${item.kontenHtml}
               uploadStatus.innerHTML =
                 "<strong>Berhasil terkumpul!</strong> File <strong>" +
                 escapeHtml(savedSubmission.original_filename) +
-                "</strong> untuk kelas <strong>" +
-                escapeHtml(savedSubmission.kelas) +
-                "</strong> sudah tersimpan di Google Drive &amp; tercatat di Google Sheets pada " +
-                escapeHtml(savedSubmission.uploaded_at) +
-                ".";
+                "</strong> (" + escapeHtml(savedSubmission.kelas) + " • " +
+                escapeHtml(savedSubmission.bab || selectedBab) + " — " +
+                escapeHtml(savedSubmission.judul_tugas) +
+                ") sudah tersimpan di Google Drive pada " +
+                escapeHtml(savedSubmission.uploaded_at) + ".";
             } else if (staticMode) {
               const waMsg = [
                 "Halo Guru Ruang Kelas Digital,",
                 "Saya telah mengumpulkan tugas:",
                 "- Nama: " + savedSubmission.nama_siswa,
                 "- Kelas: " + savedSubmission.kelas,
+                "- Bab: " + savedSubmission.bab,
                 "- Tugas: " + savedSubmission.judul_tugas,
                 "- Nama File: " + savedSubmission.original_filename,
                 "Saya lampirkan file tugasnya di chat WhatsApp ini. Terima kasih!"
               ].join("\n");
               const waLink = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
               uploadStatus.innerHTML =
-                "<strong>Tersimpan di browser!</strong> Karena backend Google Drive/Sheets belum dihubungkan, klik tombol di bawah untuk mengirim file tugas langsung ke WhatsApp Guru:<br>" +
+                "<strong>Tersimpan di browser!</strong> URL Google Apps Script belum diisi di <code>assets/js/drive-config.js</code>. Sementara Anda dapat mengirim file lewat WhatsApp Guru:<br>" +
                 "<a class='btn btn-wa btn-sm' style='margin-top:0.65rem;' href='" + waLink + "' target='_blank' rel='noopener noreferrer'>Kirim File Tugas ke WhatsApp Guru</a>";
             } else {
               uploadStatus.innerHTML =
@@ -767,16 +630,19 @@ ${item.kontenHtml}
                 "</strong> untuk kelas <strong>" +
                 escapeHtml(savedSubmission.kelas) +
                 "</strong> telah tersimpan di server pada " +
-                escapeHtml(savedSubmission.uploaded_at) +
-                ".";
+                escapeHtml(savedSubmission.uploaded_at) + ".";
             }
           }
 
-          activeClass = savedSubmission.kelas;
-          syncUrl();
           uploadForm.reset();
           showSelectedFile(null);
-          renderAll();
+          activeClass = savedSubmission.kelas;
+          const matchedAfter = findGradeForClass(activeClass);
+          if (matchedAfter) activeGrade = matchedAfter.grade;
+          syncUrl();
+          renderAll(false);
+          if (formBabSelect && selectedBab) formBabSelect.value = selectedBab;
+          syncTaskOptions(selectedTask);
         } catch (err) {
           if (uploadStatus) {
             uploadStatus.className = "upload-status error";
@@ -791,10 +657,12 @@ ${item.kontenHtml}
       });
     }
 
-    renderAll();
+    renderAll(false);
   }
 
-  // Halaman Rekap Tugas Guru (/rekap-tugas)
+  // =========================================================================
+  // Halaman Rekap Tugas Guru (/rekap-tugas.html)
+  // =========================================================================
   const teacherRoot = document.querySelector("[data-teacher-root]");
   if (teacherRoot) {
     const classFilter = document.querySelector("[data-teacher-class]");
@@ -812,7 +680,7 @@ ${item.kontenHtml}
       if (usingGoogle) {
         try {
           const res = await fetch(
-            GOOGLE_SCRIPT_URL.trim() +
+            GOOGLE_SCRIPT_URL +
               "?kelas=" + encodeURIComponent(kelas) +
               "&q=" + encodeURIComponent(q)
           );
@@ -844,7 +712,7 @@ ${item.kontenHtml}
       if (usedStatic) {
         rows = readLocalSubmissions().filter(function (r) {
           const matchKelas = kelas === "all" || String(r.kelas || "").toLowerCase() === kelas.toLowerCase();
-          const text = ((r.nama_siswa || "") + " " + (r.kelas || "") + " " + (r.judul_tugas || "") + " " + (r.original_filename || "")).toLowerCase();
+          const text = ((r.nama_siswa || "") + " " + (r.kelas || "") + " " + (r.bab || "") + " " + (r.judul_tugas || "") + " " + (r.original_filename || "")).toLowerCase();
           const matchQ = !q || text.includes(q);
           return matchKelas && matchQ;
         });
@@ -868,9 +736,9 @@ ${item.kontenHtml}
 
         return (
           "<tr>" +
-            "<td><strong>" + escapeHtml(r.nama_siswa) + "</strong>" + (r.nis ? "<div style='font-size:0.78rem;color:var(--text-muted);'>NIS: " + escapeHtml(r.nis) + "</div>" : "") + "</td>" +
+            "<td><strong>" + escapeHtml(r.nama_siswa) + "</strong></td>" +
             "<td><span class='card-badge' style='margin:0;'>" + escapeHtml(r.kelas) + "</span></td>" +
-            "<td>" + escapeHtml(r.judul_tugas) + (r.catatan ? "<div style='font-size:0.8rem;color:var(--text-muted);'>Catatan: " + escapeHtml(r.catatan) + "</div>" : "") + "</td>" +
+            "<td>" + renderTaskTitleCell(r) + "</td>" +
             "<td><span class='badge-ext'>" + escapeHtml(r.file_ext) + "</span> " + escapeHtml(r.original_filename) + " <small>(" + formatBytes(r.file_size) + ")</small></td>" +
             "<td>" + escapeHtml(r.uploaded_at) + "</td>" +
             "<td>" + dlBtn + "</td>" +
