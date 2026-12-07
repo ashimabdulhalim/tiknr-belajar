@@ -183,6 +183,11 @@
       return String(taskObj.folderId || "").trim();
     }
 
+    function resolveBabFolderId(babObj, kelasName) {
+      if (!babObj || !babObj.babFolderIds) return "";
+      return String(babObj.babFolderIds[kelasName] || "").trim();
+    }
+
     function updateDriveTargetHint() {
       if (!driveTargetHint) return;
       const babObj = getSelectedBabObj();
@@ -193,13 +198,17 @@
         return;
       }
       const folderId = resolveFolderId(taskObj, activeClass);
-      const isMapped = Boolean(folderId && !folderId.startsWith("ISI_FOLDER_ID"));
+      const babFolderId = resolveBabFolderId(babObj, activeClass);
+      const isTaskMapped = Boolean(folderId && !folderId.startsWith("ISI_FOLDER_ID"));
+      const isBabMapped = Boolean(babFolderId && !babFolderId.startsWith("ISI_FOLDER_ID"));
       const folderPath =
         "<strong>" + escapeHtml(activeClass) + "</strong> / " +
         "<strong>" + escapeHtml(babObj.driveFolderName || babObj.label) + "</strong> / " +
         "<strong>" + escapeHtml(taskObj.label) + "</strong>";
-      driveTargetHint.innerHTML = isMapped
-        ? "Folder Drive tujuan: " + folderPath + " <span style='color:#166534;font-weight:700;'>(Folder ID terhubung)</span>"
+      driveTargetHint.innerHTML = isTaskMapped
+        ? "Folder Drive tujuan: " + folderPath + " <span style='color:#166534;font-weight:700;'>(Folder Tugas terhubung ✓)</span>"
+        : isBabMapped
+        ? "Folder Drive tujuan: " + folderPath + " <span style='color:#0369a1;font-weight:700;'>(Subfolder otomatis di Folder Bab ✓)</span>"
         : "Folder Drive tujuan: " + folderPath;
     }
 
@@ -518,6 +527,7 @@
         const babObj = getSelectedBabObj();
         const taskObj = getSelectedTaskObj();
         const targetFolderId = resolveFolderId(taskObj, selectedClass);
+        const targetBabFolderId = resolveBabFolderId(babObj, selectedClass);
         const targetBabFolderName = babObj ? (babObj.driveFolderName || babObj.label) : selectedBab;
 
         if (submitBtn) {
@@ -539,6 +549,7 @@
               bab: selectedBab,
               drive_folder_name: targetBabFolderName,
               drive_folder_id: targetFolderId,
+              bab_folder_id: targetBabFolderId,
               judul_tugas: selectedTask,
               catatan: catatan,
               file_name: pickedFile.name,

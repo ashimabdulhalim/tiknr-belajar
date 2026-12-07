@@ -63,13 +63,23 @@ function getOrCreateChildFolder(parentFolder, childName) {
   return iter.hasNext() ? iter.next() : parentFolder.createFolder(childName);
 }
 
-function resolveTargetFolder(driveFolderId, kelas, babFolderName, judulTugas) {
+function resolveTargetFolder(driveFolderId, babFolderId, kelas, babFolderName, judulTugas) {
   const trimmedId = String(driveFolderId || "").trim();
   if (trimmedId && trimmedId.indexOf("ISI_FOLDER_ID") !== 0) {
     try {
       return DriveApp.getFolderById(trimmedId);
     } catch (_) {
-      // Lanjut ke fallback hierarki otomatis jika Folder ID tidak ditemukan/tidak dapat diakses
+      // Lanjut ke cek babFolderId atau fallback hierarki otomatis
+    }
+  }
+
+  const trimmedBabId = String(babFolderId || "").trim();
+  if (trimmedBabId && trimmedBabId.indexOf("ISI_FOLDER_ID") !== 0) {
+    try {
+      const parentBabFolder = DriveApp.getFolderById(trimmedBabId);
+      return getOrCreateChildFolder(parentBabFolder, sanitizeFolderPart(judulTugas, "Tugas"));
+    } catch (_) {
+      // Lanjut ke fallback hierarki otomatis
     }
   }
 
@@ -105,6 +115,7 @@ function doPost(e) {
     const judulTugas = String(data.judul_tugas || "").trim();
     const catatan = String(data.catatan || "").trim();
     const driveFolderId = String(data.drive_folder_id || "").trim();
+    const babFolderId = String(data.bab_folder_id || "").trim();
     const fileName = String(data.file_name || "tugas").trim();
     const mimeType = String(data.mime_type || "application/octet-stream").trim();
     const base64Data = String(data.file_base64 || "");
@@ -139,7 +150,7 @@ function doPost(e) {
     const stamp = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyyMMdd_HHmmss");
     const storedFileName = stamp + "_" + safeClass + "_" + safeName + "_" + fileName;
 
-    const targetFolder = resolveTargetFolder(driveFolderId, kelas, babFolderName, judulTugas);
+    const targetFolder = resolveTargetFolder(driveFolderId, babFolderId, kelas, babFolderName, judulTugas);
     const resolvedFolderId = targetFolder.getId();
     const blob = Utilities.newBlob(bytes, mimeType, storedFileName);
     const driveFile = targetFolder.createFile(blob);

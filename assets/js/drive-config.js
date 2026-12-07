@@ -132,45 +132,51 @@ window.RKD_DRIVE_CONFIG = {
         id: "xi-bab-1-canva",
         label: "Bab 1: Canva",
         driveFolderName: "Bab 1 Canva",
+        babFolderIds: {
+          "XI IPA 1": "1JI--UdNuZ45VML2btjo7rYe9TFhW3Mtb",
+          "XI IPA 2": "1yt4b1H5n8bLPW0Tr180JRoWCviiqdBtb",
+          "XI IPS 1": "189I8wbl9CGRJ_kivk9FSoojj0MOWIR0V",
+          "XI IPS 2": "1t1DxP9bu3g1wljtmALokEy6dhDDP1Ob6"
+        },
         tasks: [
           {
             id: "xi-canva-t1",
             label: "Tugas 1 (Poster Peduli Lingkungan)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CANVA_TUGAS1",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CANVA_TUGAS1",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CANVA_TUGAS1",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CANVA_TUGAS1"
+              "XI IPA 1": "1lG1W3qooYaSM2xnh3gPoSMrUf_iLs5oS",
+              "XI IPA 2": "1ZBqBl1AF-j5aF1LZMvC2BWw_VENHX-fD",
+              "XI IPS 1": "1MPplio9bu2Hwe_ODM3BpLk3MF33Fbv1K",
+              "XI IPS 2": "1U5dh_DFWeUjMrI0ml_vGDztSNsksPnSM"
             }
           },
           {
             id: "xi-canva-t2",
             label: "Tugas 2 (Poster Kemerdekaan)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CANVA_TUGAS2",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CANVA_TUGAS2",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CANVA_TUGAS2",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CANVA_TUGAS2"
+              "XI IPA 1": "1dDsI0DksupM0tBcYIxWPILCQR5gJ46Vz",
+              "XI IPA 2": "1PX_5am_sp6-8eFte4H7kpKDgjKxyI8Sz",
+              "XI IPS 1": "145uNlf4-XQlFJ6Npzyhz2S0-2WHitTFF",
+              "XI IPS 2": "10XKaS8ghPa0hxNPantnJLYvC6HbVx9Hf"
             }
           },
           {
             id: "xi-canva-t3",
             label: "Tugas 3 (Manipulasi)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CANVA_TUGAS3",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CANVA_TUGAS3",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CANVA_TUGAS3",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CANVA_TUGAS3"
+              "XI IPA 1": "1aos4-R2kNadrqIfjkirwFVNYX2eACK5j",
+              "XI IPA 2": "1OJRF4__I9bBcUxcKPy-eRkXwoisDwVCh",
+              "XI IPS 1": "1dmhmICBwVMctT_q8-g3Sy5L9SjH1Ry05",
+              "XI IPS 2": "1C5CT_ty0ypDCYSJqio_r-FC3iYL7hhUS"
             }
           },
           {
             id: "xi-canva-t4",
             label: "Tugas 4 (Video Presentasi)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CANVA_TUGAS4",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CANVA_TUGAS4",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CANVA_TUGAS4",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CANVA_TUGAS4"
+              "XI IPA 1": "1RxY0XL1s_784eqY8ZjCST3fhWpEcTRDN",
+              "XI IPA 2": "1w9BKxOD4W9LBHQqKLzDOyh-gjKaSi7PU",
+              "XI IPS 1": "1yTZ_RtzlZCdGcJGsKos73rZCrgJEjKDK",
+              "XI IPS 2": "1o4kr4Ieg74doDpPCF8_rdFfsMIl9wCPd"
             }
           }
         ]
@@ -179,35 +185,41 @@ window.RKD_DRIVE_CONFIG = {
         id: "xi-bab-2-capcut",
         label: "Bab 2: CapCut",
         driveFolderName: "Bab 2 Capcut",
+        babFolderIds: {
+          "XI IPA 1": "1xiCdBEHLMS9lcFGGV0a3zfIr7te5sClK",
+          "XI IPA 2": "152yw4V6Jq9mMesaj-A0_qrnlhXraEcqt",
+          "XI IPS 1": "1RYZtwLgzpuCgmzeub9hqj6mkTSny20Dg",
+          "XI IPS 2": "1Ofw7W1n9cppjrtswaJ76teCoJepSjNAn"
+        },
         tasks: [
           {
             id: "xi-capcut-t1",
             label: "Tugas 1 (Presentasi Kelompok)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CAPCUT_TUGAS1",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CAPCUT_TUGAS1",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CAPCUT_TUGAS1",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CAPCUT_TUGAS1"
+              "XI IPA 1": "1il8A_Q_cZzak9Vmgk9Kp4gwokeOyRg-p",
+              "XI IPA 2": "1wTOIVSFPdCqkw9Ow0wKlksBILssXxPYN",
+              "XI IPS 1": "1pn45ZQppZaQZhQlNaeHbeasWvkGDsAP9",
+              "XI IPS 2": "19vq2CqzRBg5-n1NhxkL_m36Pnjo1j_NO"
             }
           },
           {
             id: "xi-capcut-t2",
             label: "Tugas 2 (Video Cinematic)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CAPCUT_TUGAS2",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CAPCUT_TUGAS2",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CAPCUT_TUGAS2",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CAPCUT_TUGAS2"
+              "XI IPA 1": "1JPWnnFcUfYPZOk27Y2iaWbV3n5rN8Oe_",
+              "XI IPA 2": "1vfSex16y0mU56lbE-Ad8htBBCIiHaKqh",
+              "XI IPS 1": "1MgjywtkJwSuIVLSuKbfx69TAP_7YP9yz",
+              "XI IPS 2": "1AFZp2EMmEvNJW0--bJP086ZPgHoCT7Td"
             }
           },
           {
             id: "xi-capcut-t3",
             label: "Tugas 3 (Video Smart Creative)",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_CAPCUT_TUGAS3",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_CAPCUT_TUGAS3",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_CAPCUT_TUGAS3",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_CAPCUT_TUGAS3"
+              "XI IPA 1": "1jc2YLoArMyN5-csfoXhQQSuxWSIQlbdC",
+              "XI IPA 2": "1A5ehVJxYIxROwKx5DdX5hIJ7NiB6g_DF",
+              "XI IPS 1": "1rbGHUz_ecNG__h1pPUfn0vDLbgUWNVyJ",
+              "XI IPS 2": "12qQx6rcNOt7KzvzP9Wk3Z7bPZP--oIxB"
             }
           }
         ]
@@ -216,6 +228,12 @@ window.RKD_DRIVE_CONFIG = {
         id: "xi-bab-3-html",
         label: "Bab 3: HTML",
         driveFolderName: "Bab 3 Html",
+        babFolderIds: {
+          "XI IPA 1": "1QlPkk15jDWrZZWA0eao3x2Ku2xjHAI8z",
+          "XI IPA 2": "1LuQc8ofB9nv-N_ZGI_tUdBgOMgLD0Pc2",
+          "XI IPS 1": "1J_bzwvHq0aF67AF7deqdpC16N9-QrGS7",
+          "XI IPS 2": "1QlCr_TThyH_JxNfgFKRKvXY0ZOnYY2Kg"
+        },
         tasks: [
           {
             id: "xi-html-t1",
