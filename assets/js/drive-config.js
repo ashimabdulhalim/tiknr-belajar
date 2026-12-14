@@ -12,7 +12,7 @@
 // ============================================================================
 
 window.RKD_DRIVE_CONFIG = {
-  googleScriptUrl: "",
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbyhe3Y5lRtxGEcbPNbfW5pDTgfcluGMX0nv1zC6wOG3aMEl5x_JpttIHVE-_SHN0ppF/exec",
   maxFileBytes: 15 * 1024 * 1024, // 15 MB
   allowedExtensions: [
     "pdf",
