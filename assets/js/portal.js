@@ -339,13 +339,7 @@
       }
 
       submissionTableBody.innerHTML = rows.map(function (row) {
-        const dlAction = row.drive_url
-          ? '<span class="card-badge" style="margin:0;">Tersimpan di Drive ✓</span>'
-          : row.local_data_url
-          ? '<a class="btn btn-outline btn-sm" href="' + row.local_data_url + '" download="' + escapeHtml(row.original_filename) + '">Unduh</a>'
-          : row.id && !usedStatic
-          ? '<a class="btn btn-outline btn-sm" href="api/download.php?id=' + encodeURIComponent(row.id) + '">Unduh</a>'
-          : '<span style="font-size:0.8rem;color:var(--text-muted);">Tercatat di browser</span>';
+        const statusBadge = '<span class="card-badge" style="margin:0;">Terkumpul ✓</span>';
 
         return (
           "<tr>" +
@@ -353,7 +347,7 @@
             "<td>" + renderTaskTitleCell(row) + "</td>" +
             "<td><span class='badge-ext'>" + escapeHtml(row.file_ext) + "</span> " + escapeHtml(row.original_filename) + " <small style='color:var(--text-muted);'>(" + formatBytes(row.file_size) + ")</small></td>" +
             "<td>" + escapeHtml(row.uploaded_at) + "</td>" +
-            "<td>" + dlAction + "</td>" +
+            "<td>" + statusBadge + "</td>" +
           "</tr>"
         );
       }).join("");
@@ -737,13 +731,7 @@
       }
 
       tbody.innerHTML = rows.map(function (r) {
-        const dlBtn = r.drive_url
-          ? "<a class='btn btn-navy btn-sm' href='" + escapeHtml(r.drive_url) + "' target='_blank' rel='noopener noreferrer'>Buka di Drive</a>"
-          : r.local_data_url
-          ? "<a class='btn btn-navy btn-sm' href='" + r.local_data_url + "' download='" + escapeHtml(r.original_filename) + "'>Unduh File</a>"
-          : r.id && !usedStatic
-          ? "<a class='btn btn-navy btn-sm' href='api/download.php?id=" + encodeURIComponent(r.id) + "'>Unduh File</a>"
-          : "<span style='font-size:0.8rem;color:var(--text-muted);'>Tersimpan di browser</span>";
+        const statusBadge = "<span class='card-badge' style='margin:0;'>Terkumpul ✓</span>";
 
         return (
           "<tr>" +
@@ -752,7 +740,7 @@
             "<td>" + renderTaskTitleCell(r) + "</td>" +
             "<td><span class='badge-ext'>" + escapeHtml(r.file_ext) + "</span> " + escapeHtml(r.original_filename) + " <small>(" + formatBytes(r.file_size) + ")</small></td>" +
             "<td>" + escapeHtml(r.uploaded_at) + "</td>" +
-            "<td>" + dlBtn + "</td>" +
+            "<td>" + statusBadge + "</td>" +
           "</tr>"
         );
       }).join("");

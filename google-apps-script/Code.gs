@@ -191,10 +191,7 @@ function doPost(e) {
         catatan: catatan,
         original_filename: fileName,
         file_ext: ext,
-        file_size: bytes.length,
-        drive_folder_id: resolvedFolderId,
-        drive_file_id: driveFileId,
-        drive_url: driveUrl
+        file_size: bytes.length
       }
     });
   } catch (err) {
@@ -224,13 +221,9 @@ function doGet(e) {
         kelas: String(row[4] || ""),
         bab: String(row[5] || ""),
         judul_tugas: String(row[6] || ""),
-        catatan: String(row[7] || ""),
         original_filename: String(row[8] || ""),
         file_ext: String(row[9] || "file"),
-        file_size: Number(row[10] || 0),
-        drive_folder_id: String(row[11] || ""),
-        drive_file_id: String(row[12] || ""),
-        drive_url: String(row[13] || "")
+        file_size: Number(row[10] || 0)
       };
 
       const matchKelas = !kelasParam || kelasParam.toLowerCase() === "all" ||
