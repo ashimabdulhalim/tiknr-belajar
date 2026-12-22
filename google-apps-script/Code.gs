@@ -8,13 +8,19 @@
 // 2. Jika Folder ID belum diisi, script otomatis membuat struktur berjenjang:
 //    Tugas TIK - SMAIT Pesantren Nururrahman -> <Kelas> -> <Bab> -> <Tugas>.
 //
-// Cara deploy:
-// 1. Buat Google Sheet baru -> menu Ekstensi -> Apps Script.
+// Cara deploy & atur Password Guru:
+// 1. Buka Google Sheet Anda -> menu Ekstensi -> Apps Script.
 // 2. Tempel seluruh isi file ini ke Code.gs lalu Simpan.
-// 3. Klik Terapkan -> Deployment baru -> Aplikasi web:
+// 3. Atur Password Guru (WAJIB agar halaman Rekap Tugas Guru terkunci):
+//    - Klik ikon Pengaturan Project (Project Settings) di sidebar kiri.
+//    - Gulir ke bagian "Script Properties" -> klik "Add script property".
+//    - Property: TEACHER_PASSWORD   |   Value: <password_rahasia_guru>
+//    - Simpan Script Properties.
+// 4. Klik Terapkan -> Kelola deployment -> Edit -> Versi baru -> Aplikasi web:
 //    - Jalankan sebagai: Saya (Me)
 //    - Yang memiliki akses: Siapa saja (Anyone)
-// 4. Salin URL Web App (.../exec) ke `googleScriptUrl` di assets/js/drive-config.js.
+// 5. Jika sebelumnya sudah pernah deploy, pastikan URL Web App (.../exec)
+//    sesuai dengan `googleScriptUrl` di assets/js/drive-config.js.
 // ============================================================================
 
 const SHEET_NAME = "Rekap Tugas";
@@ -99,6 +105,128 @@ function jsonOutput(payload) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function getTeacherPassword() {
+  const props = PropertiesService.getScriptProperties();
+  return String(props.getProperty("TEACHER_PASSWORD") || "").trim();
+}
+
+function verifyTeacherAuth(passwordInput) {
+  const expected = getTeacherPassword();
+  if (!expected) {
+    return {
+      ok: false,
+      message: "Password guru belum diatur. Tambahkan Script Property TEACHER_PASSWORD di Apps Script."
+    };
+  }
+  const provided = String(passwordInput || "").trim();
+  if (!provided || provided !== expected) {
+    return {
+      ok: false,
+      message: "Password guru salah. Silakan periksa kembali."
+    };
+  }
+  return { ok: true };
+}
+
+function handleTeacherSubmissions(data) {
+  const auth = verifyTeacherAuth(data.password);
+  if (!auth.ok) {
+    return jsonOutput({ ok: false, auth_error: true, message: auth.message });
+  }
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = getOrCreateSheet();
+  const values = sheet.getDataRange().getValues();
+  const results = [];
+
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    results.push({
+      id: String(row[0] || ""),
+      uploaded_at: String(row[1] || ""),
+      nama_siswa: String(row[2] || ""),
+      jenjang: String(row[3] || ""),
+      kelas: String(row[4] || ""),
+      bab: String(row[5] || ""),
+      judul_tugas: String(row[6] || ""),
+      catatan: String(row[7] || ""),
+      original_filename: String(row[8] || ""),
+      file_ext: String(row[9] || "file"),
+      file_size: Number(row[10] || 0),
+      drive_url: String(row[13] || "")
+    });
+  }
+
+  results.reverse();
+  return jsonOutput({
+    ok: true,
+    spreadsheet_url: ss.getUrl(),
+    spreadsheet_name: ss.getName(),
+    submissions: results
+  });
+}
+
+function escapeCsvCell(val) {
+  const str = String(val === null || val === undefined ? "" : val);
+  if (/[",\r\n]/.test(str)) {
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+  return str;
+}
+
+function handleTeacherExport(data) {
+  const auth = verifyTeacherAuth(data.password);
+  if (!auth.ok) {
+    return jsonOutput({ ok: false, auth_error: true, message: auth.message });
+  }
+
+  const format = String(data.format || "xlsx").toLowerCase();
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const stamp = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyyMMdd_HHmm");
+
+  if (format === "csv") {
+    const sheet = getOrCreateSheet();
+    const values = sheet.getDataRange().getValues();
+    const csvLines = values.map(function (row) {
+      return row.map(escapeCsvCell).join(",");
+    });
+    const csvContent = "\uFEFF" + csvLines.join("\r\n");
+    const base64Csv = Utilities.base64Encode(
+      Utilities.newBlob(csvContent, "text/csv;charset=utf-8").getBytes()
+    );
+    return jsonOutput({
+      ok: true,
+      filename: "Rekap_Tugas_TIK_" + stamp + ".csv",
+      mime_type: "text/csv;charset=utf-8",
+      base64: base64Csv
+    });
+  }
+
+  if (format === "xlsx") {
+    const exportUrl = "https://docs.google.com/spreadsheets/d/" + ss.getId() + "/export?format=xlsx";
+    const resp = UrlFetchApp.fetch(exportUrl, {
+      headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() },
+      muteHttpExceptions: true
+    });
+    const code = resp.getResponseCode();
+    if (code !== 200) {
+      return jsonOutput({
+        ok: false,
+        message: "Gagal mengekspor Excel (.xlsx) dari Google Sheets (HTTP " + code + "). Pastikan izin Apps Script sudah disetujui saat deployment, atau gunakan Download CSV."
+      });
+    }
+    const base64Xlsx = Utilities.base64Encode(resp.getBlob().getBytes());
+    return jsonOutput({
+      ok: true,
+      filename: "Rekap_Tugas_TIK_" + stamp + ".xlsx",
+      mime_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      base64: base64Xlsx
+    });
+  }
+
+  return jsonOutput({ ok: false, message: "Format export tidak didukung." });
+}
+
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : "";
@@ -107,6 +235,13 @@ function doPost(e) {
     }
 
     const data = JSON.parse(raw);
+    const action = String(data.action || "").trim();
+    if (action === "teacher_submissions") {
+      return handleTeacherSubmissions(data);
+    }
+    if (action === "teacher_export") {
+      return handleTeacherExport(data);
+    }
     const namaSiswa = String(data.nama_siswa || "").trim();
     const jenjang = String(data.jenjang || "Kelas XI").trim();
     const kelas = String(data.kelas || "").trim();

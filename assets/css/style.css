@@ -1667,3 +1667,105 @@ table.compare-table {
 .drive-target-hint strong {
   color: var(--navy-900);
 }
+
+/* ==========================================================================
+   Rekap Tugas Guru (Login Gate & Toolbar Download Spreadsheet)
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+.teacher-gate-card {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.teacher-gate-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: var(--gold-400);
+  margin-bottom: 1rem;
+}
+
+.password-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-wrap input {
+  padding-right: 4.5rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.6rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  color: var(--navy-900);
+  background: var(--bg-warm);
+}
+
+.teacher-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.teacher-action-meta strong {
+  display: block;
+  color: var(--navy-900);
+  font-size: 0.98rem;
+}
+
+.teacher-action-meta span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.teacher-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-drive-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--tech-soft);
+  color: #0369a1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease;
+}
+
+.btn-drive-mini:hover {
+  background: #bae6fd;
+}
