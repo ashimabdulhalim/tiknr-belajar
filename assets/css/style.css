@@ -1769,3 +1769,20 @@ table.compare-table {
 .btn-drive-mini:hover {
   background: #bae6fd;
 }
+
+.teacher-idle-pill {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-100);
+  color: #96620f;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.teacher-dl-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}

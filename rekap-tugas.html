@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-teacher-root>
   <header class="site-header">
@@ -92,7 +92,8 @@
           <div class="teacher-action-bar">
             <div class="teacher-action-meta">
               <strong>Mode Guru Aktif — Unduh Rekap &amp; Cek File</strong>
-              <span>File rekap diekspor langsung dari Google Spreadsheet Anda.</span>
+              <span>File rekap diekspor langsung dari Google Spreadsheet Anda.</span><br>
+              <span class="teacher-idle-pill" data-teacher-idle-timer>Otomatis terkunci: 05:00</span>
             </div>
             <div class="teacher-action-buttons">
               <button type="button" class="btn btn-primary btn-sm" data-teacher-export="xlsx">Download Excel (.xlsx)</button>
@@ -141,7 +142,7 @@
                   <th>Bab &amp; Judul Tugas</th>
                   <th>File Terlampir</th>
                   <th>Waktu Unggah</th>
-                  <th>Status</th>
+                  <th>Unduh</th>
                 </tr>
               </thead>
               <tbody data-teacher-tbody>
@@ -167,6 +168,6 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/drive-config.js"></script>
-  <script src="assets/js/portal.js?v=3"></script>
+  <script src="assets/js/portal.js?v=4"></script>
 </body>
 </html>

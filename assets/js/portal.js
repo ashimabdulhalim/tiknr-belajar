@@ -671,6 +671,9 @@
   const teacherRoot = document.querySelector("[data-teacher-root]");
   if (teacherRoot) {
     const TEACHER_SESSION_KEY = "rkd_teacher_pw_v1";
+    const TEACHER_LAST_ACTIVE_KEY = "rkd_teacher_last_active_v1";
+    const TEACHER_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit tanpa aktivitas -> otomatis keluar
+
     const gateEl = document.querySelector("[data-teacher-gate]");
     const workspaceEl = document.querySelector("[data-teacher-workspace]");
     const loginForm = document.querySelector("[data-teacher-login-form]");
@@ -688,9 +691,84 @@
     const exportBtns = document.querySelectorAll("[data-teacher-export]");
     const refreshBtn = document.querySelector("[data-teacher-refresh]");
     const logoutBtn = document.querySelector("[data-teacher-logout]");
+    const idleTimerEl = document.querySelector("[data-teacher-idle-timer]");
 
     let activePassword = "";
     let allTeacherRows = [];
+    let lastActiveAt = 0;
+    let idleIntervalId = null;
+    let activityListenersAttached = false;
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function updateIdleDisplay() {
+      if (!idleTimerEl || !activePassword) return;
+      const remaining = Math.max(0, TEACHER_IDLE_TIMEOUT_MS - (Date.now() - lastActiveAt));
+      idleTimerEl.textContent = "Otomatis terkunci: " + formatCountdown(remaining);
+    }
+
+    function touchTeacherActivity(force) {
+      if (!activePassword) return;
+      const now = Date.now();
+      if (!force && now - lastActiveAt < 1000) return;
+      lastActiveAt = now;
+      try { sessionStorage.setItem(TEACHER_LAST_ACTIVE_KEY, String(now)); } catch (_) {}
+      updateIdleDisplay();
+    }
+
+    function checkTeacherIdleTimeout() {
+      if (!activePassword) return false;
+      const elapsed = Date.now() - lastActiveAt;
+      if (elapsed >= TEACHER_IDLE_TIMEOUT_MS) {
+        lockTeacherWorkspace("Sesi guru dikunci otomatis karena tidak ada aktivitas selama 5 menit.");
+        return true;
+      }
+      updateIdleDisplay();
+      return false;
+    }
+
+    function onUserActivity() {
+      touchTeacherActivity(false);
+    }
+
+    function onVisibilityChange() {
+      if (!document.hidden) {
+        checkTeacherIdleTimeout();
+      }
+    }
+
+    function startIdleMonitor() {
+      touchTeacherActivity(true);
+      if (idleIntervalId) clearInterval(idleIntervalId);
+      idleIntervalId = setInterval(checkTeacherIdleTimeout, 1000);
+
+      if (!activityListenersAttached) {
+        ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"].forEach(function (evt) {
+          window.addEventListener(evt, onUserActivity, { passive: true });
+        });
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        activityListenersAttached = true;
+      }
+    }
+
+    function stopIdleMonitor() {
+      if (idleIntervalId) {
+        clearInterval(idleIntervalId);
+        idleIntervalId = null;
+      }
+      if (activityListenersAttached) {
+        ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"].forEach(function (evt) {
+          window.removeEventListener(evt, onUserActivity);
+        });
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        activityListenersAttached = false;
+      }
+    }
 
     function setAuthStatus(type, msg) {
       if (!authStatus) return;
@@ -759,28 +837,44 @@
       }
 
       tbody.innerHTML = rows.map(function (r) {
-        const statusBadge = "<span class='card-badge' style='margin:0;'>Terkumpul ✓</span>";
-        const driveBtn = r.drive_url
-          ? "<br><a class='btn-drive-mini' href='" + escapeHtml(r.drive_url) + "' target='_blank' rel='noopener noreferrer'>Buka File Drive →</a>"
+        const directDownloadUrl = r.drive_file_id
+          ? "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(r.drive_file_id)
           : "";
+        const driveBtn = r.drive_url
+          ? "<a class='btn btn-navy btn-sm' href='" + escapeHtml(r.drive_url) + "' target='_blank' rel='noopener noreferrer'>Buka di Drive</a>"
+          : "";
+        const fileDlBtn = directDownloadUrl
+          ? "<a class='btn btn-outline btn-sm' href='" + escapeHtml(directDownloadUrl) + "' target='_blank' rel='noopener noreferrer'>Unduh</a>"
+          : "";
+        const dlAction = (driveBtn || fileDlBtn)
+          ? "<div class='teacher-dl-group'>" + driveBtn + fileDlBtn + "</div>"
+          : "<span style='font-size:0.8rem;color:var(--text-muted);'>—</span>";
 
         return (
           "<tr>" +
             "<td><strong>" + escapeHtml(r.nama_siswa) + "</strong></td>" +
             "<td><span class='card-badge' style='margin:0;'>" + escapeHtml(r.kelas) + "</span></td>" +
             "<td>" + renderTaskTitleCell(r) + "</td>" +
-            "<td><span class='badge-ext'>" + escapeHtml(r.file_ext) + "</span> " + escapeHtml(r.original_filename) + " <small>(" + formatBytes(r.file_size) + ")</small>" + driveBtn + "</td>" +
+            "<td><span class='badge-ext'>" + escapeHtml(r.file_ext) + "</span> " + escapeHtml(r.original_filename) + " <small>(" + formatBytes(r.file_size) + ")</small></td>" +
             "<td>" + escapeHtml(r.uploaded_at) + "</td>" +
-            "<td>" + statusBadge + "</td>" +
+            "<td>" + dlAction + "</td>" +
           "</tr>"
         );
       }).join("");
     }
 
     function lockTeacherWorkspace(message) {
+      stopIdleMonitor();
       activePassword = "";
+      lastActiveAt = 0;
       allTeacherRows = [];
-      try { sessionStorage.removeItem(TEACHER_SESSION_KEY); } catch (_) {}
+      try {
+        sessionStorage.removeItem(TEACHER_SESSION_KEY);
+        sessionStorage.removeItem(TEACHER_LAST_ACTIVE_KEY);
+      } catch (_) {}
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;">Terkunci.</td></tr>';
+      }
       if (workspaceEl) workspaceEl.hidden = true;
       if (gateEl) gateEl.hidden = false;
       if (sheetLinkEl) {
@@ -835,6 +929,7 @@
         if (workspaceEl) workspaceEl.hidden = false;
         if (passwordInput) passwordInput.value = "";
         setAuthStatus("", "");
+        startIdleMonitor();
         renderTeacherTable();
       } catch (err) {
         lockTeacherWorkspace(isAutoSession ? "" : (err.message || "Password salah atau gagal terhubung ke server."));
@@ -922,11 +1017,15 @@
     if (classFilter) classFilter.addEventListener("change", renderTeacherTable);
     if (searchBox) searchBox.addEventListener("input", renderTeacherTable);
 
-    // Pulihkan sesi login guru selama tab browser masih terbuka
+    // Pulihkan sesi login guru selama tab browser masih terbuka & belum idle > 5 menit
     try {
       const savedPw = sessionStorage.getItem(TEACHER_SESSION_KEY);
-      if (savedPw) {
+      const savedLastActive = Number(sessionStorage.getItem(TEACHER_LAST_ACTIVE_KEY) || 0);
+      if (savedPw && savedLastActive && (Date.now() - savedLastActive) < TEACHER_IDLE_TIMEOUT_MS) {
+        lastActiveAt = savedLastActive;
         unlockAndLoad(savedPw, true);
+      } else if (savedPw) {
+        lockTeacherWorkspace("Sesi guru sebelumnya otomatis dikunci karena tidak ada aktivitas.");
       }
     } catch (_) {}
   }
