@@ -672,7 +672,7 @@
   if (teacherRoot) {
     const TEACHER_SESSION_KEY = "rkd_teacher_pw_v1";
     const TEACHER_LAST_ACTIVE_KEY = "rkd_teacher_last_active_v1";
-    const TEACHER_IDLE_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit tanpa aktivitas -> otomatis keluar
+    const TEACHER_IDLE_TIMEOUT_MS = 5 * 1000; // 5 detik tanpa aktivitas -> otomatis keluar
 
     const gateEl = document.querySelector("[data-teacher-gate]");
     const workspaceEl = document.querySelector("[data-teacher-workspace]");
@@ -698,6 +698,7 @@
     let lastActiveAt = 0;
     let idleIntervalId = null;
     let activityListenersAttached = false;
+    let isTeacherRequestPending = false;
 
     function formatCountdown(ms) {
       const totalSec = Math.max(0, Math.ceil(ms / 1000));
@@ -715,7 +716,7 @@
     function touchTeacherActivity(force) {
       if (!activePassword) return;
       const now = Date.now();
-      if (!force && now - lastActiveAt < 1000) return;
+      if (!force && now - lastActiveAt < 250) return;
       lastActiveAt = now;
       try { sessionStorage.setItem(TEACHER_LAST_ACTIVE_KEY, String(now)); } catch (_) {}
       updateIdleDisplay();
@@ -723,9 +724,13 @@
 
     function checkTeacherIdleTimeout() {
       if (!activePassword) return false;
+      if (isTeacherRequestPending) {
+        touchTeacherActivity(true);
+        return false;
+      }
       const elapsed = Date.now() - lastActiveAt;
       if (elapsed >= TEACHER_IDLE_TIMEOUT_MS) {
-        lockTeacherWorkspace("Sesi guru dikunci otomatis karena tidak ada aktivitas selama 5 menit.");
+        lockTeacherWorkspace("Sesi guru dikunci otomatis karena tidak ada aktivitas selama 5 detik.");
         return true;
       }
       updateIdleDisplay();
@@ -745,7 +750,7 @@
     function startIdleMonitor() {
       touchTeacherActivity(true);
       if (idleIntervalId) clearInterval(idleIntervalId);
-      idleIntervalId = setInterval(checkTeacherIdleTimeout, 1000);
+      idleIntervalId = setInterval(checkTeacherIdleTimeout, 250);
 
       if (!activityListenersAttached) {
         ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"].forEach(function (evt) {
@@ -982,6 +987,8 @@
         btn.disabled = true;
         btn.textContent = "Menyiapkan...";
         setExportStatus("", "");
+        isTeacherRequestPending = true;
+        touchTeacherActivity(true);
 
         try {
           const res = await fetch(GOOGLE_SCRIPT_URL, {
@@ -1008,6 +1015,8 @@
         } catch (err) {
           setExportStatus("error", err.message || "Gagal mengunduh file spreadsheet.");
         } finally {
+          isTeacherRequestPending = false;
+          touchTeacherActivity(true);
           btn.disabled = false;
           btn.textContent = originalLabel;
         }
@@ -1017,7 +1026,7 @@
     if (classFilter) classFilter.addEventListener("change", renderTeacherTable);
     if (searchBox) searchBox.addEventListener("input", renderTeacherTable);
 
-    // Pulihkan sesi login guru selama tab browser masih terbuka & belum idle > 5 menit
+    // Pulihkan sesi login guru selama tab browser masih terbuka & belum idle > 5 detik
     try {
       const savedPw = sessionStorage.getItem(TEACHER_SESSION_KEY);
       const savedLastActive = Number(sessionStorage.getItem(TEACHER_LAST_ACTIVE_KEY) || 0);
