@@ -895,7 +895,8 @@
             body: JSON.stringify({
               action: "teacher_export",
               password: activePassword,
-              format: fmt
+              format: fmt,
+              kelas: classFilter ? classFilter.value : "all"
             })
           });
           const data = await res.json();
