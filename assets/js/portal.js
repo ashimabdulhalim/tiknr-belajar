@@ -606,12 +606,10 @@
             uploadStatus.className = "upload-status success";
             if (usingGoogle) {
               uploadStatus.innerHTML =
-                "<strong>Berhasil terkumpul!</strong> File <strong>" +
-                escapeHtml(savedSubmission.original_filename) +
-                "</strong> (" + escapeHtml(savedSubmission.kelas) + " • " +
+                "<strong>Berhasil terkumpul!</strong> <strong>" +
                 escapeHtml(savedSubmission.bab || selectedBab) + " — " +
                 escapeHtml(savedSubmission.judul_tugas) +
-                ") sudah tersimpan di Google Drive pada " +
+                "</strong> sudah tersimpan di Google Drive pada " +
                 escapeHtml(savedSubmission.uploaded_at) + ".";
             } else if (staticMode) {
               const waMsg = [
