@@ -728,7 +728,7 @@
       }
       const elapsed = Date.now() - lastActiveAt;
       if (elapsed >= TEACHER_IDLE_TIMEOUT_MS) {
-        lockTeacherWorkspace("Sesi guru dikunci otomatis karena tidak ada aktivitas selama 5 detik.");
+        lockTeacherWorkspace("");
         return true;
       }
       updateIdleDisplay();
@@ -885,7 +885,7 @@
         sheetLinkEl.removeAttribute("href");
       }
       setExportStatus("", "");
-      if (message) setAuthStatus("error", message);
+      setAuthStatus(message ? "error" : "", message || "");
     }
 
     async function unlockAndLoad(password, isAutoSession) {
@@ -1032,7 +1032,7 @@
         lastActiveAt = savedLastActive;
         unlockAndLoad(savedPw, true);
       } else if (savedPw) {
-        lockTeacherWorkspace("Sesi guru sebelumnya otomatis dikunci karena tidak ada aktivitas.");
+        lockTeacherWorkspace("");
       }
     } catch (_) {}
   }
