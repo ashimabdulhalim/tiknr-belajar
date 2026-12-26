@@ -237,22 +237,42 @@ window.RKD_DRIVE_CONFIG = {
         tasks: [
           {
             id: "xi-html-t1",
-            label: "Tugas 1 (Struktur Dasar Halaman Web HTML)",
+            label: "Tugas 1",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_HTML_TUGAS1",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_HTML_TUGAS1",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_HTML_TUGAS1",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_HTML_TUGAS1"
+              "XI IPA 1": "1hg8xnj4nbI2F5avAVF_jzPMbPoOIaV7j",
+              "XI IPA 2": "1GbXODZEJZhUvlWIQjmS3xNVBcJPhZM86",
+              "XI IPS 1": "1yvzoxaQyVRBNYlJyZqHL5mCytpBlFvsS",
+              "XI IPS 2": "17h8ZCoEh2-nZYt0cKQKmZIUpabd1sShB"
             }
           },
           {
             id: "xi-html-t2",
-            label: "Tugas 2 (Formulir, Tautan & Media HTML)",
+            label: "Tugas 2",
             folderIds: {
-              "XI IPA 1": "ISI_FOLDER_ID_XI_IPA1_HTML_TUGAS2",
-              "XI IPA 2": "ISI_FOLDER_ID_XI_IPA2_HTML_TUGAS2",
-              "XI IPS 1": "ISI_FOLDER_ID_XI_IPS1_HTML_TUGAS2",
-              "XI IPS 2": "ISI_FOLDER_ID_XI_IPS2_HTML_TUGAS2"
+              "XI IPA 1": "1t3a3t-S0PTUDMd-FKbdIS2FPE1eZGFcL",
+              "XI IPA 2": "15Rsn_uzdmJ6yC4QCBbqtc41XTwdKnMJf",
+              "XI IPS 1": "1OZOuM_T18HtRfxcPxElx5Ku1cDJcRkr4",
+              "XI IPS 2": "1IT5DV5y0kAR1eyVGkh-8QrrfKd629eQr"
+            }
+          },
+          {
+            id: "xi-html-t3",
+            label: "Tugas 3",
+            folderIds: {
+              "XI IPA 1": "1GxZnAF6-aQvfYiHXO1VFhjoYNxCMo-eB",
+              "XI IPA 2": "12NbGtJtup0SKaEZiEwwAimJcMzGBueSH",
+              "XI IPS 1": "1VKt7QSZ594xKVOm_owWmzd3XM2YKmMKN",
+              "XI IPS 2": "149zeNNowQ0rJTI5oGncGaKOM5_Mhbdkz"
+            }
+          },
+          {
+            id: "xi-html-t4",
+            label: "Tugas 4",
+            folderIds: {
+              "XI IPA 1": "1oI9hov5L-LKWz6Tsqbkp-MNlU038qXIY",
+              "XI IPA 2": "1U9OH2hgSIjysN4dSdc9op56ypnk2UaQS",
+              "XI IPS 1": "1a2yM69febJQt-qgeQeEYve4oy9hBESqb",
+              "XI IPS 2": "13XHg-oeA3xJ_BUhY8066CRgJ6IgRCyWW"
             }
           }
         ]
